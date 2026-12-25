@@ -7,7 +7,13 @@
   <style>
     body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #1b5e20; margin: 0; padding: 25px 15px; color: #000; position: relative; min-height: 100vh; }
     body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://quilombo.sc.gov.br/uploads-amnoroeste/sites/96/2022/06/IMG20220307090909-1024x768.jpg'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat; filter: contrast(1.04) saturate(1.08); z-index: -1; }
-    @media (max-width: 900px) { body::before { background-size: cover; } }
+    @media (max-width: 900px) and (orientation: portrait) {
+      body::before {
+        background-image: url('fundo-celular.jpeg');
+        background-size: cover;
+        background-position: center center;
+      }
+    }
     .container { max-width: 550px; margin: 0 auto; background: rgba(255, 255, 255, 0.35); padding: 30px; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.32); border-top: 8px solid #1b5e20; border-left: 1px solid rgba(255,255,255,0.8); border-right: 1px solid rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.8); }
     h2 { color: #0b330f; text-align: center; margin-top: 5px; margin-bottom: 5px; font-size: 24px; font-weight: 800; text-shadow: 0 0 10px #fff, 0 0 16px #fff, 0 1px 2px #fff; }
     p.sub { text-align: center; color: #000; font-weight: 700; font-size: 14px; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.8); padding-bottom: 15px; text-shadow: 0 0 8px #fff, 0 0 14px #fff; }
