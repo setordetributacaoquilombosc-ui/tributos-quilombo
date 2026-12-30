@@ -24,9 +24,14 @@
     input:focus, select:focus { border-color: #1b5e20; background: rgba(255, 255, 255, 0.98); outline: none; box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.28); }
     .lgpd { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(27, 94, 32, 0.45); padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.4; color: #000; font-weight: 600; }
     .lgpd input { width: auto; margin-top: 3px; }
-    button, .btn-whats { display: block; width: 100%; background-color: #1b5e20; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 25px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.32); }
-    button:hover, .btn-whats:hover { background-color: #144718; }
+    button, .btn-acao { display: block; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.32); }
+    button { background-color: #1b5e20; margin-top: 25px; }
+    button:hover { background-color: #144718; }
     button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
+    .btn-betha { background-color: #1b5e20; font-size: 17px; padding: 17px; }
+    .btn-betha:hover { background-color: #144718; }
+    .btn-whats { background-color: #128c7e; font-size: 16px; padding: 16px; }
+    .btn-whats:hover { background-color: #0b6b60; }
     .erro { color: #b71c1c; background: rgba(255,255,255,0.94); padding: 6px 10px; border-radius: 6px; font-size: 13px; margin-top: 8px; display: none; font-weight: bold; }
     #telaSucesso { display: none; text-align: center; background: rgba(255,255,255,0.92); border-radius: 12px; padding: 22px; }
   </style>
@@ -65,13 +70,15 @@
     </form>
     <div id="telaSucesso">
       <h3 style="color:#1b5e20; font-size: 20px;">✅ Cadastro Registrado com Sucesso!</h3>
-      <p style="font-size: 16px; color: #222; font-weight: 500; margin: 18px 0;">Agora, <strong>clique no botão verde abaixo</strong> para acessar o portal da Betha (IPTU / tributos) e dar sequência ao seu atendimento:</p>
-      <a id="linkBtnWhats" href="https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==" target="_top" class="btn-whats" style="background-color:#1b5e20; font-size: 18px; padding: 18px;">🏛️ Acessar Portal Betha</a>
+      <p style="font-size: 16px; color: #222; font-weight: 500; margin: 18px 0;">Escolha abaixo para onde deseja seguir:</p>
+      <a id="linkBtnBetha" href="https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==" target="_top" class="btn-acao btn-betha">🏛️ Acessar Portal Betha (IPTU)</a>
+      <a id="linkBtnWhats" href="https://wa.me/5549998402084" target="_blank" rel="noopener noreferrer" class="btn-acao btn-whats">💬 WhatsApp do Setor de Tributos</a>
     </div>
   </div>
   <script>
     const URL_API_SCRIPT = "https://script.google.com/macros/s/AKfycbyUS2JM9vXjKnC93wymB7yCIRGy6tiO1Zvmk6kiPtiJ9TOTBdGCx-PWltAk1zmji_KX1g/exec";
     const URL_PORTAL_BETHA = "https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==";
+    const URL_WHATSAPP_SETOR = "https://wa.me/5549998402084";
 
     function mudarTipo() {
       const tipo = document.getElementById("tipo").value;
@@ -144,13 +151,15 @@
           body: JSON.stringify(dados)
         });
         const resultado = await resposta.json();
-        const destino = resultado.urlRedirecionamento || resultado.linkWhats || URL_PORTAL_BETHA;
+        const destinoBetha = resultado.urlRedirecionamento || resultado.linkWhats || URL_PORTAL_BETHA;
+        const destinoWhats = resultado.urlWhatsAppSetor || URL_WHATSAPP_SETOR;
         if (resultado.ok === false) {
           throw new Error(resultado.erro || "Falha ao registrar o cadastro.");
         }
         document.getElementById("meuForm").style.display = "none";
         document.getElementById("telaSucesso").style.display = "block";
-        document.getElementById("linkBtnWhats").href = destino;
+        document.getElementById("linkBtnBetha").href = destinoBetha;
+        document.getElementById("linkBtnWhats").href = destinoWhats;
       } catch (err) {
         btn.disabled = false;
         btn.innerText = "Registrar Dados";
