@@ -65,12 +65,13 @@
     </form>
     <div id="telaSucesso">
       <h3 style="color:#1b5e20; font-size: 20px;">✅ Cadastro Registrado com Sucesso!</h3>
-      <p style="font-size: 16px; color: #222; font-weight: 500; margin: 18px 0;">Agora, <strong>clique no botão verde abaixo</strong> para enviar seu código de autenticação no WhatsApp e iniciar seu atendimento:</p>
-      <a id="linkBtnWhats" href="#" target="_top" class="btn-whats" style="background-color:#25D366; font-size: 18px; padding: 18px;">📲 Enviar Código no WhatsApp</a>
+      <p style="font-size: 16px; color: #222; font-weight: 500; margin: 18px 0;">Agora, <strong>clique no botão verde abaixo</strong> para acessar o portal da Betha (IPTU / tributos) e dar sequência ao seu atendimento:</p>
+      <a id="linkBtnWhats" href="https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==" target="_top" class="btn-whats" style="background-color:#1b5e20; font-size: 18px; padding: 18px;">🏛️ Acessar Portal Betha</a>
     </div>
   </div>
   <script>
     const URL_API_SCRIPT = "https://script.google.com/macros/s/AKfycbyUS2JM9vXjKnC93wymB7yCIRGy6tiO1Zvmk6kiPtiJ9TOTBdGCx-PWltAk1zmji_KX1g/exec";
+    const URL_PORTAL_BETHA = "https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==";
 
     function mudarTipo() {
       const tipo = document.getElementById("tipo").value;
@@ -143,12 +144,13 @@
           body: JSON.stringify(dados)
         });
         const resultado = await resposta.json();
-        if (!resultado.linkWhats) {
-          throw new Error(resultado.erro || "Link do WhatsApp não retornado.");
+        const destino = resultado.urlRedirecionamento || resultado.linkWhats || URL_PORTAL_BETHA;
+        if (resultado.ok === false) {
+          throw new Error(resultado.erro || "Falha ao registrar o cadastro.");
         }
         document.getElementById("meuForm").style.display = "none";
         document.getElementById("telaSucesso").style.display = "block";
-        document.getElementById("linkBtnWhats").href = resultado.linkWhats;
+        document.getElementById("linkBtnWhats").href = destino;
       } catch (err) {
         btn.disabled = false;
         btn.innerText = "Registrar Dados";
