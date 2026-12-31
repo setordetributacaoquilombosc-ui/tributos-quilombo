@@ -4,9 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Setor de Tributação — Prefeitura de Quilombo/SC</title>
+
+  <link rel="preload" as="image" href="fundo-celular.jpeg?v=6" media="(max-width: 900px) and (orientation: portrait)">
+  <link rel="preload" as="image" href="praca.jpg" media="not all and (max-width: 900px) and (orientation: portrait)">
+
   <style>
-    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #1b5e20; margin: 0; padding: 25px 15px; color: #000; position: relative; min-height: 100dvh; }
-    body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; background-image: url('praca.jpg'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat; filter: contrast(1.04) saturate(1.08); z-index: -1; }
+    html, body {
+      background-color: #eef3ee;
+      margin: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      padding: 25px 15px;
+      color: #000;
+      position: relative;
+      min-height: 100dvh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      background-image: url('praca.jpg');
+      background-size: 100% 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
+      filter: contrast(1.04) saturate(1.08);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    body.bg-pronto::before {
+      opacity: 1;
+    }
     @media (max-width: 900px) and (orientation: portrait) {
       body::before {
         background-image: url('fundo-celular.jpeg?v=6');
@@ -164,6 +195,18 @@
     const URL_API_SCRIPT = "https://script.google.com/macros/s/AKfycbyUS2JM9vXjKnC93wymB7yCIRGy6tiO1Zvmk6kiPtiJ9TOTBdGCx-PWltAk1zmji_KX1g/exec";
     const URL_PORTAL_BETHA = "https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==";
     const URL_WHATSAPP_SETOR = "https://wa.me/554998402084";
+
+    (function prepararFundo() {
+      const ehMobileRetrato = window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
+      const src = ehMobileRetrato ? 'fundo-celular.jpeg?v=6' : 'praca.jpg';
+      const img = new Image();
+      img.decoding = 'async';
+      const mostrar = function() { document.body.classList.add('bg-pronto'); };
+      img.onload = mostrar;
+      img.onerror = mostrar;
+      img.src = src;
+      setTimeout(mostrar, 800);
+    })();
 
     function mudarTipo() {
       const tipo = document.getElementById("tipo").value;
