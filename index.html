@@ -4,24 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Setor de Tributação — Prefeitura de Quilombo/SC</title>
-
-  <link rel="preload" as="image" href="fundo-celular.jpeg?v=6" media="(max-width: 900px) and (orientation: portrait)">
-  <link rel="preload" as="image" href="praca.jpg" media="not all and (max-width: 900px) and (orientation: portrait)">
-
   <style>
-    html, body {
-      background-color: #eef3ee;
+    html {
       margin: 0;
+      background-color: #dfe7df;
     }
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: transparent;
+      margin: 0;
       padding: 25px 15px;
       color: #000;
       position: relative;
       min-height: 100dvh;
     }
-    body::before {
-      content: "";
+    #bg-layer {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -31,15 +28,11 @@
       background-position: center center;
       background-repeat: no-repeat;
       filter: contrast(1.04) saturate(1.08);
-      z-index: -1;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-    body.bg-pronto::before {
-      opacity: 1;
+      z-index: 0;
+      pointer-events: none;
     }
     @media (max-width: 900px) and (orientation: portrait) {
-      body::before {
+      #bg-layer {
         background-image: url('fundo-celular.jpeg?v=6');
         background-size: 100% 100%;
         background-position: center center;
@@ -47,7 +40,7 @@
         filter: none;
       }
     }
-    .container { max-width: 550px; margin: 0 auto; background: rgba(255, 255, 255, 0.35); padding: 30px; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.32); border-top: 8px solid #1b5e20; border-left: 1px solid rgba(255,255,255,0.8); border-right: 1px solid rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.8); }
+    .container { position: relative; z-index: 1; max-width: 550px; margin: 0 auto; background: rgba(255, 255, 255, 0.35); padding: 30px; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.32); border-top: 8px solid #1b5e20; border-left: 1px solid rgba(255,255,255,0.8); border-right: 1px solid rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.8); }
     h2 { color: #0b330f; text-align: center; margin-top: 5px; margin-bottom: 5px; font-size: 24px; font-weight: 800; text-shadow: 0 0 10px #fff, 0 0 16px #fff, 0 1px 2px #fff; }
     p.sub { text-align: center; color: #000; font-weight: 700; font-size: 14px; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.8); padding-bottom: 15px; text-shadow: 0 0 8px #fff, 0 0 14px #fff; }
     label { display: block; font-weight: 800; margin-top: 15px; margin-bottom: 5px; font-size: 14px; color: #000; text-shadow: 0 0 8px #fff, 0 0 12px #fff, 0 0 16px #fff; }
@@ -78,6 +71,7 @@
   </style>
 </head>
 <body>
+  <div id="bg-layer" aria-hidden="true"></div>
   <div class="container">
     <h2>Setor de Tributação — Prefeitura de Quilombo/SC</h2>
     <p class="sub">Declaração Eletrônica de Dados Cadastrais</p>
@@ -195,18 +189,6 @@
     const URL_API_SCRIPT = "https://script.google.com/macros/s/AKfycbyUS2JM9vXjKnC93wymB7yCIRGy6tiO1Zvmk6kiPtiJ9TOTBdGCx-PWltAk1zmji_KX1g/exec";
     const URL_PORTAL_BETHA = "https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==";
     const URL_WHATSAPP_SETOR = "https://wa.me/554998402084";
-
-    (function prepararFundo() {
-      const ehMobileRetrato = window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
-      const src = ehMobileRetrato ? 'fundo-celular.jpeg?v=6' : 'praca.jpg';
-      const img = new Image();
-      img.decoding = 'async';
-      const mostrar = function() { document.body.classList.add('bg-pronto'); };
-      img.onload = mostrar;
-      img.onerror = mostrar;
-      img.src = src;
-      setTimeout(mostrar, 800);
-    })();
 
     function mudarTipo() {
       const tipo = document.getElementById("tipo").value;
