@@ -51,8 +51,8 @@
       margin-right: auto;
     }
     .topo-onda {
-      width: 100%;
-      max-width: 740px;
+      width: fit-content;
+      max-width: min(740px, 100%);
       margin: 0 auto 18px;
       background: #ffffff;
       border-bottom-left-radius: 18px;
@@ -62,31 +62,30 @@
     }
     .logo-topo {
       width: 100%;
-      aspect-ratio: 16 / 5;
-      min-height: 152px;
-      max-height: 228px;
+      height: clamp(86px, 14vw, 134px);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 8px 24px 0;
+      padding: 0 12px;
       margin: 0;
       box-sizing: border-box;
       background: #ffffff;
     }
     .logo-topo img {
       display: block;
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       height: 100%;
       object-fit: contain;
       object-position: center;
-      transform: scale(1.22);
+      transform: scale(1.68);
       transform-origin: center center;
     }
     .onda-svg {
       display: block;
       width: 100%;
-      height: 46px;
+      height: 28px;
       margin-top: -2px;
       background: #ffffff;
     }
@@ -122,9 +121,9 @@
       body { padding: 0; }
       .container { padding: 0 10px 56px; border-left: none; border-right: none; box-shadow: none; }
       .topo-onda { max-width: 96vw; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; margin-bottom: 14px; }
-      .logo-topo { aspect-ratio: 16 / 6; min-height: 112px; max-height: 156px; padding: 6px 14px 0; }
-      .logo-topo img { transform: scale(1.15); }
-      .onda-svg { height: 36px; }
+      .logo-topo { height: clamp(72px, 21vw, 108px); padding: 0 8px; }
+      .logo-topo img { transform: scale(1.48); }
+      .onda-svg { height: 22px; }
       h2 { font-size: 22px; letter-spacing: -0.3px; }
       p.sub { font-size: 15px; }
       .msg-sucesso { font-size: 15px; }
