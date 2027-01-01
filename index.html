@@ -65,22 +65,22 @@
       margin-top: -2px;
       background: #ffffff;
     }
-    h2 { color: #ffffff; text-align: center; margin-top: 18px; margin-bottom: 6px; font-size: clamp(24px, 5.8vw, 38px); line-height: 1.15; font-weight: 800; white-space: nowrap; }
-    p.sub { text-align: justify; text-align-last: center; color: #ffffff; font-weight: 700; font-size: clamp(15px, 3.8vw, 23px); line-height: 1.25; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 12px; }
-    label { display: block; font-weight: 800; margin-top: 15px; margin-bottom: 5px; font-size: 14px; color: #ffffff; }
+    h2 { color: #ffffff; text-align: center; margin-top: 18px; margin-bottom: 6px; font-family: inherit; font-size: clamp(24px, 5.8vw, 38px); line-height: 1.15; font-weight: 400; white-space: nowrap; }
+    p.sub { text-align: justify; text-align-last: center; color: #ffffff; font-family: inherit; font-weight: 400; font-size: clamp(15px, 3.8vw, 23px); line-height: 1.25; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 12px; }
+    label { display: block; font-family: inherit; font-weight: 400; margin-top: 15px; margin-bottom: 5px; font-size: 14px; color: #ffffff; }
     input, select { width: 100%; padding: 12px; border: 1px solid rgba(0,0,0,0.25); border-radius: 8px; box-sizing: border-box; font-family: inherit; font-size: 15px; background: #f2f5f3; color: #000; font-weight: 400; transition: 0.2s; }
     input::placeholder { font-family: inherit; font-weight: 400; }
     input:focus, select:focus { border-color: #2989d8; background: #ffffff; outline: none; }
     .caixa-area { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .opcao-area { display: flex; align-items: center; gap: 10px; background: #f2f5f3; border: 1px solid rgba(27, 94, 32, 0.35); padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 400; color: #000; cursor: pointer; margin: 0; }
+    .opcao-area { display: flex; align-items: center; gap: 10px; background: #f2f5f3; border: 1px solid rgba(27, 94, 32, 0.35); padding: 12px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 400; color: #000; cursor: pointer; margin: 0; }
     .opcao-area input { width: auto; margin: 0; flex-shrink: 0; }
     .bloco-endereco { display: none; margin-top: 8px; padding: 14px; border-radius: 10px; background: #f2f5f3; border: 1px solid rgba(0, 0, 0, 0.2); color: #000; }
-    .bloco-endereco label { color: #000000; font-weight: 400; }
+    .bloco-endereco label { color: #000000; font-family: inherit; font-weight: 400; }
     .linha-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
     .linha-cidade { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; }
-    .lgpd { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; background: #f2f5f3; border: 1px solid rgba(27, 94, 32, 0.35); padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.45; color: #000; font-weight: 400; }
+    .lgpd { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; background: #f2f5f3; border: 1px solid rgba(27, 94, 32, 0.35); padding: 12px; border-radius: 8px; font-family: inherit; font-size: 12px; line-height: 1.45; color: #000; font-weight: 400; }
     .lgpd input { width: auto; margin-top: 3px; flex-shrink: 0; }
-    .lgpd label { margin: 0; font-weight: 400; color: #000; text-align: justify; text-justify: inter-word; flex: 1; }
+    .lgpd label { margin: 0; font-family: inherit; font-weight: 400; color: #000; text-align: justify; text-justify: inter-word; flex: 1; }
     button, .btn-acao { display: block; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-family: inherit; font-size: 16px; font-weight: bold; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; }
     .btn-acao { display: flex; align-items: center; gap: 8px; padding: 16px 14px; white-space: nowrap; overflow: hidden; }
     .btn-acao .txt-btn { flex: 1; text-align: justify; text-align-last: justify; overflow: hidden; text-overflow: ellipsis; }
@@ -91,9 +91,9 @@
     .btn-betha:hover { background-color: #144718; }
     .btn-whats { background-color: #128c7e; font-size: clamp(15.5px, 3.5vw, 19px); padding: 16px 14px; }
     .btn-whats:hover { background-color: #0b6b60; }
-    .erro { color: #b71c1c; background: #ffffff; border: 1px solid rgba(183, 28, 28, 0.45); padding: 6px 10px; border-radius: 6px; font-size: 13px; margin-top: 8px; display: none; font-weight: 400; }
+    .erro { color: #b71c1c; background: #ffffff; border: 1px solid rgba(183, 28, 28, 0.45); padding: 6px 10px; border-radius: 6px; font-family: inherit; font-size: 13px; margin-top: 8px; display: none; font-weight: 400; }
     #telaSucesso { display: none; text-align: center; background: #f2f5f3; border-radius: 12px; padding: 22px; }
-    .msg-sucesso { color: #1b5e20; font-size: clamp(15px, 3.8vw, 20px); line-height: 1.35; text-align: justify; text-align-last: center; margin: 0; font-weight: 400; }
+    .msg-sucesso { color: #1b5e20; font-family: inherit; font-size: clamp(15px, 3.8vw, 20px); line-height: 1.35; text-align: justify; text-align-last: center; margin: 0; font-weight: 400; }
     @media (max-width: 640px) {
       .container { padding: 0 10px 56px; }
       .topo-onda { max-width: 96vw; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; margin-bottom: 6px; }
