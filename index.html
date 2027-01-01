@@ -53,23 +53,23 @@
     <h2>Setor de Tributação — Prefeitura de Quilombo/SC</h2>
     <p class="sub">Declaração Eletrônica de Dados Cadastrais</p>
     <form id="meuForm" onsubmit="enviarDados(event)">
-      <label>O atendimento é para: *</label>
+      <label>O atendimento é para:</label>
       <select id="tipo" onchange="mudarTipo()" required>
         <option value="Pessoa Física">Pessoa Física (CPF)</option>
         <option value="Empresa">Empresa / Pessoa Jurídica (CNPJ)</option>
       </select>
-      <label id="lblNome">Nome completo: *</label>
+      <label id="lblNome">Nome completo:</label>
       <input type="text" id="nome" required placeholder="Digite o nome completo">
-      <label id="lblDoc">CPF (somente os 11 números): *</label>
+      <label id="lblDoc">CPF (somente os 11 números):</label>
       <input type="text" id="documento" maxlength="11" required placeholder="Ex: 09877755544" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
       <div id="erroDoc" class="erro"></div>
       <div id="campoNasc">
-        <label>Data de nascimento: *</label>
+        <label>Data de nascimento:</label>
         <input type="text" id="nascimento" maxlength="10" required placeholder="DD/MM/AAAA" inputmode="numeric" oninput="mascaraData(this)">
         <div id="erroNasc" class="erro"></div>
       </div>
 
-      <label>Tipo de endereço: *</label>
+      <label>Tipo de endereço:</label>
       <div class="caixa-area">
         <label class="opcao-area">
           <input type="radio" name="areaEndereco" id="chkRural" value="Área Rural" required onchange="selecionarArea('rural')">
@@ -82,15 +82,15 @@
       </div>
 
       <div id="blocoRural" class="bloco-endereco">
-        <label>Linha / Comunidade: *</label>
+        <label>Linha / Comunidade:</label>
         <input type="text" id="ruralLinha" placeholder="Ex: Linha Barra Grande, Comunidade São Roque">
         <div class="linha-cidade">
           <div>
-            <label>Cidade: *</label>
+            <label>Cidade:</label>
             <input type="text" id="ruralCidade" value="Quilombo" placeholder="Ex: Quilombo">
           </div>
           <div>
-            <label>Estado: *</label>
+            <label>Estado:</label>
             <select id="ruralUf">
               <option value="SC" selected>SC</option>
               <option value="PR">PR</option><option value="RS">RS</option>
@@ -110,23 +110,23 @@
       <div id="blocoUrbana" class="bloco-endereco">
         <div class="linha-grid">
           <div>
-            <label>Logradouro: *</label>
+            <label>Logradouro:</label>
             <input type="text" id="urbLogradouro" placeholder="Ex: Rua XV de Novembro">
           </div>
           <div>
-            <label>Número: *</label>
+            <label>Número:</label>
             <input type="text" id="urbNumero" placeholder="Ex: 100">
           </div>
         </div>
-        <label>Bairro: *</label>
+        <label>Bairro:</label>
         <input type="text" id="urbBairro" placeholder="Ex: Centro">
         <div class="linha-cidade">
           <div>
-            <label>Cidade: *</label>
+            <label>Cidade:</label>
             <input type="text" id="urbCidade" value="Quilombo" placeholder="Ex: Quilombo">
           </div>
           <div>
-            <label>Estado: *</label>
+            <label>Estado:</label>
             <select id="urbUf">
               <option value="SC" selected>SC</option>
               <option value="PR">PR</option><option value="RS">RS</option>
@@ -144,9 +144,9 @@
       </div>
       <div id="erroEnd" class="erro"></div>
 
-      <label>WhatsApp (com DDD, somente números): *</label>
+      <label>WhatsApp (com DDD, somente números):</label>
       <input type="text" id="whatsapp" maxlength="11" required placeholder="Ex: 49999998888" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-      <label>E-mail: *</label>
+      <label>E-mail:</label>
       <input type="email" id="email" required placeholder="seuemail@exemplo.com">
       <div id="blocoLgpd" class="lgpd">
         <input type="checkbox" id="lgpd" required>
@@ -174,9 +174,9 @@
       document.getElementById("erroDoc").style.display = "none";
       document.getElementById("erroNasc").style.display = "none";
       if (tipo === "Empresa") {
-        document.getElementById("lblNome").innerText = "Razão Social / Nome da Empresa: *";
+        document.getElementById("lblNome").innerText = "Razão Social / Nome da Empresa:";
         document.getElementById("nome").placeholder = "Digite a Razão Social";
-        document.getElementById("lblDoc").innerText = "CNPJ (somente os 14 números): *";
+        document.getElementById("lblDoc").innerText = "CNPJ (somente os 14 números):";
         docInput.maxLength = 14;
         docInput.placeholder = "Ex: 12345678000199";
         document.getElementById("campoNasc").style.display = "none";
@@ -184,9 +184,9 @@
         document.getElementById("blocoLgpd").style.display = "none";
         document.getElementById("lgpd").required = false;
       } else {
-        document.getElementById("lblNome").innerText = "Nome completo: *";
+        document.getElementById("lblNome").innerText = "Nome completo:";
         document.getElementById("nome").placeholder = "Digite o nome completo";
-        document.getElementById("lblDoc").innerText = "CPF (somente os 11 números): *";
+        document.getElementById("lblDoc").innerText = "CPF (somente os 11 números):";
         docInput.maxLength = 11;
         docInput.placeholder = "Ex: 09877755544";
         document.getElementById("campoNasc").style.display = "block";
