@@ -10,7 +10,7 @@
       margin: 0;
       padding: 0;
       min-height: 100dvh;
-      background-color: #1b4d3e;
+      background-color: #047957;
       color: #fff;
       font-family: 'Segoe UI', Arial, sans-serif;
       box-sizing: border-box;
@@ -20,7 +20,7 @@
       width: 100%;
       min-height: 100dvh;
       margin: 0 auto;
-      background-color: #1b4d3e;
+      background-color: #047957;
       padding: 0 clamp(12px, 3vw, 28px) 64px;
       box-sizing: border-box;
     }
@@ -89,54 +89,67 @@
       display: block;
       width: fit-content;
       max-width: 100%;
-      padding: 15px 34px;
-      background-color: #fff176;
+      padding: 16px 38px;
+      background: radial-gradient(circle at 50% 35%, #fffde7 0%, #fff176 58%, #f4dc42 100%);
       color: #000000;
       font-family: inherit;
       font-weight: 400;
-      border: 2px solid #a88a12;
-      border-top-color: #fffde7;
-      border-radius: 10px;
+      border: 2px solid #7d6205;
+      border-radius: 12px;
       box-shadow:
-        0 8px 0 #8a6f09,
-        0 14px 22px rgba(0, 0, 0, 0.42),
-        inset 0 3px 0 rgba(255, 255, 255, 0.85),
-        inset 2px 0 0 rgba(255, 253, 231, 0.65),
-        inset -2px 0 0 rgba(196, 165, 29, 0.55),
-        inset 0 -3px 0 rgba(184, 155, 30, 0.65);
-      margin: 26px auto 0;
-      transform: translateY(0);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+        0 0 0 4px #b89814,
+        0 0 0 8px #7d6205,
+        0 0 0 11px #3f3002,
+        0 18px 28px rgba(0, 0, 0, 0.58),
+        0 -12px 24px rgba(0, 0, 0, 0.42),
+        18px 0 26px rgba(0, 0, 0, 0.48),
+        -18px 0 26px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 3px #fffde7,
+        inset 0 0 14px rgba(138, 111, 9, 0.45);
+      margin: 36px auto 12px;
+      transform: perspective(520px) rotateX(12deg) translateZ(20px) translateY(0);
+      transform-origin: center center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     button:hover,
     button:focus-visible {
-      background-color: #fff176;
-      transform: translateY(-1px);
+      background: radial-gradient(circle at 50% 35%, #fffde7 0%, #fff176 58%, #f4dc42 100%);
+      transform: perspective(520px) rotateX(15deg) translateZ(28px) translateY(-3px);
       box-shadow:
-        0 9px 0 #8a6f09,
-        0 16px 26px rgba(0, 0, 0, 0.45),
-        inset 0 3px 0 rgba(255, 255, 255, 0.95),
-        inset 2px 0 0 rgba(255, 253, 231, 0.75),
-        inset -2px 0 0 rgba(196, 165, 29, 0.6),
-        inset 0 -3px 0 rgba(184, 155, 30, 0.7);
+        0 0 0 5px #b89814,
+        0 0 0 9px #7d6205,
+        0 0 0 12px #3f3002,
+        0 24px 36px rgba(0, 0, 0, 0.65),
+        0 -16px 30px rgba(0, 0, 0, 0.48),
+        22px 0 32px rgba(0, 0, 0, 0.54),
+        -22px 0 32px rgba(0, 0, 0, 0.54),
+        inset 0 0 0 3px #ffffff,
+        inset 0 0 16px rgba(138, 111, 9, 0.5);
       outline: none;
     }
     button:active {
-      background-color: #fff176;
-      transform: translateY(6px);
+      background: radial-gradient(circle at 50% 35%, #fffde7 0%, #fff176 58%, #f4dc42 100%);
+      transform: perspective(520px) rotateX(4deg) translateZ(2px) translateY(8px);
       box-shadow:
-        0 2px 0 #8a6f09,
-        0 4px 8px rgba(0, 0, 0, 0.32),
-        inset 0 3px 6px rgba(138, 111, 9, 0.45),
-        inset 2px 0 3px rgba(138, 111, 9, 0.25),
-        inset -2px 0 3px rgba(138, 111, 9, 0.25);
+        0 0 0 2px #b89814,
+        0 0 0 5px #7d6205,
+        0 0 0 7px #3f3002,
+        0 6px 12px rgba(0, 0, 0, 0.45),
+        0 -4px 10px rgba(0, 0, 0, 0.35),
+        8px 0 12px rgba(0, 0, 0, 0.4),
+        -8px 0 12px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 3px #d4b422,
+        inset 0 0 18px rgba(102, 79, 4, 0.65);
     }
     button:disabled {
-      background-color: #fff176;
+      background: radial-gradient(circle at 50% 35%, #fffde7 0%, #fff176 58%, #f4dc42 100%);
       color: #4a524d;
-      opacity: 0.75;
-      box-shadow: 0 3px 0 #8a6f09;
-      transform: translateY(5px);
+      opacity: 0.78;
+      box-shadow:
+        0 0 0 2px #b89814,
+        0 0 0 5px #7d6205,
+        0 8px 14px rgba(0, 0, 0, 0.35);
+      transform: perspective(520px) rotateX(6deg) translateY(6px);
       cursor: not-allowed;
     }
     .btn-betha { background-color: #1b5e20; font-size: clamp(16px, 3.6vw, 20px); padding: 17px 14px; }
