@@ -4,353 +4,359 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="icon" href="data:,">
-  <title>Declarações Eletrônicas de Dados Cadastrais Preenchidas - Setor de Tributação - Prefeitura de Quilombo/SC</title>
+  <title>Setor de Tributação — Prefeitura de Quilombo/SC</title>
   <style>
     html { margin: 0; background-color: #dce6dc; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: transparent; margin: 0; padding: 25px 15px; color: #fff; position: relative; min-height: 100dvh; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: transparent; margin: 0; padding: 25px 15px; color: #000; position: relative; min-height: 100dvh; }
     #bg-layer { position: fixed; inset: 0; width: 100%; height: 100dvh; background: linear-gradient(180deg, #e7efe7 0%, #c8dac8 100%); z-index: 0; pointer-events: none; overflow: hidden; }
-    #bg-layer img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
-    #caixaPrincipal, #caixaPrincipal.logado { position: relative; z-index: 2; max-width: 560px !important; width: 100% !important; margin: 0 auto !important; background: rgba(12, 34, 16, 0.36) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important; padding: 22px 20px !important; border-radius: 16px !important; box-shadow: 0 12px 36px rgba(0,0,0,0.32) !important; border: 1px solid rgba(255,255,255,0.35) !important; border-top: 6px solid rgba(46, 125, 50, 0.9) !important; color: #ffffff !important; box-sizing: border-box; }
-    #caixaPrincipal h2 { color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.85) !important; text-align: justify; text-align-last: center; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.28); font-size: 20px; line-height: 1.3; font-weight: 800; }
-    .linha-login { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
-    .campo-senha { position: relative; display: flex; align-items: center; width: 240px; max-width: 100%; }
-    .campo-senha input { width: 100%; padding: 10px 42px 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
-    .btn-olho { position: absolute; right: 6px; z-index: 3; display: inline-flex; align-items: center; justify-content: center; background: transparent !important; border: none !important; padding: 5px; line-height: 1; cursor: pointer; color: rgba(255, 255, 255, 0.92); box-shadow: none; }
-    .btn-olho:hover { background: rgba(255, 255, 255, 0.14) !important; border-radius: 6px; }
-    .btn-olho svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-    .linha { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .linha input { width: 100%; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; box-sizing: border-box; }
-    .linha-botoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
-    .barra-selecao { display: none; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 9px 11px; border-radius: 10px; background: rgba(12, 34, 16, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); font-size: 12.5px; }
-    .barra-selecao.ativa { display: flex; }
-    .barra-selecao-acoes { display: flex; gap: 5px; flex-wrap: nowrap; align-items: center; width: 100%; }
-    .btn-mini { padding: 6px 8px; font-size: 11.5px; border-radius: 6px; background-color: rgba(46, 125, 50, 0.88); flex: 1 1 auto; text-align: center; }
-    .btn-baixar-sel { background-color: rgba(20, 90, 50, 0.96); }
-    .btn-excluir-sel { background-color: rgba(183, 28, 28, 0.92); }
-    .btn-excluir-sel:hover:not(:disabled) { background-color: #9e1717; }
-    #loginBox input[type="password"], #loginBox input[type="text"], #painel input[type="text"] { -webkit-appearance: none; appearance: none; background: rgba(12, 34, 16, 0.35) !important; background-color: rgba(12, 34, 16, 0.35) !important; border: 1.5px solid rgba(255, 255, 255, 0.72) !important; color: #ffffff !important; font-weight: 700; outline: none; }
-    #loginBox input::-ms-reveal, #loginBox input::-ms-clear { display: none; }
-    #loginBox input::placeholder, #painel input::placeholder { color: rgba(255, 255, 255, 0.85); font-weight: 600; }
-    #loginBox input:focus, #painel input:focus { background: rgba(255, 255, 255, 0.18) !important; border-color: #ffffff !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22); }
-    input:-webkit-autofill, input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px rgba(12, 34, 16, 0.65) inset !important; -webkit-text-fill-color: #ffffff !important; transition: background-color 9999s ease-in-out 0s; }
-    button { position: relative; z-index: 2; background-color: rgba(27, 94, 32, 0.88); color: #fff; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
-    button:hover:not(:disabled) { background-color: #144718; }
+    #bg-layer picture, #bg-layer img { width: 100%; height: 100%; object-fit: cover; object-position: center center; display: block; }
+    #bg-layer img { filter: contrast(1.04) saturate(1.08); }
+    @media (max-width: 900px) and (orientation: portrait) {
+      #bg-layer img { filter: none; }
+    }
+    .container { position: relative; z-index: 1; max-width: 550px; margin: 0 auto; background: rgba(255, 255, 255, 0.35); padding: 30px; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.32); border-top: 8px solid #1b5e20; border-left: 1px solid rgba(255,255,255,0.8); border-right: 1px solid rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.8); box-sizing: border-box; }
+    h2 { color: #0b330f; text-align: center; margin-top: 5px; margin-bottom: 8px; font-size: clamp(24px, 5.8vw, 38px); line-height: 1.15; font-weight: 800; text-shadow: 0 0 10px #fff, 0 0 16px #fff, 0 1px 2px #fff; white-space: nowrap; }
+    p.sub { text-align: justify; text-align-last: center; color: #000; font-weight: 700; font-size: clamp(15px, 3.8vw, 23px); line-height: 1.25; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.8); padding-bottom: 15px; text-shadow: 0 0 8px #fff, 0 0 14px #fff; }
+    label { display: block; font-weight: 800; margin-top: 15px; margin-bottom: 5px; font-size: 14px; color: #000; text-shadow: 0 0 8px #fff, 0 0 12px #fff, 0 0 16px #fff; }
+    input, select { width: 100%; padding: 12px; border: 1px solid rgba(0,0,0,0.28); border-radius: 8px; box-sizing: border-box; font-size: 15px; background: rgba(255, 255, 255, 0.86); color: #000; font-weight: 600; transition: 0.2s; }
+    input:focus, select:focus { border-color: #1b5e20; background: rgba(255, 255, 255, 0.98); outline: none; box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.28); }
+    .caixa-area { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .opcao-area { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(27, 94, 32, 0.45); padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 800; color: #000; cursor: pointer; text-shadow: none; margin: 0; }
+    .opcao-area input { width: auto; margin: 0; flex-shrink: 0; }
+    .bloco-endereco { display: none; margin-top: 8px; padding: 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.75); }
+    .linha-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+    .linha-cidade { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; }
+    .lgpd { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(27, 94, 32, 0.45); padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.45; color: #000; font-weight: 600; }
+    .lgpd input { width: auto; margin-top: 3px; flex-shrink: 0; }
+    .lgpd label { margin: 0; font-weight: 600; text-shadow: none; text-align: justify; text-justify: inter-word; flex: 1; }
+    button, .btn-acao { display: block; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.32); }
+    .btn-acao { display: flex; align-items: center; gap: 8px; padding: 16px 14px; white-space: nowrap; overflow: hidden; }
+    .btn-acao .txt-btn { flex: 1; text-align: justify; text-align-last: justify; overflow: hidden; text-overflow: ellipsis; }
+    button { background-color: #1b5e20; margin-top: 25px; }
+    button:hover { background-color: #144718; }
     button:disabled { background-color: #9e9e9e; cursor: not-allowed; }
-    .btn-sec { background-color: rgba(46, 125, 50, 0.85); padding: 8px 12px; font-size: 13px; }
-    .erro { color: #ffebee; background: rgba(183, 28, 28, 0.85); padding: 10px 12px; border-radius: 8px; font-weight: 700; display: none; margin-bottom: 14px; font-size: 13.5px; text-align: center; }
-    .status-lote { display: none !important; }
-    #painel { display: none; }
-    .lista { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: rgba(12, 34, 16, 0.45) !important; backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.25) !important; border-radius: 10px; padding: 10px 12px; }
-    .item-esq { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 200px; }
-    .chk-pdf { display: none; width: 18px; height: 18px; margin-top: 2px; accent-color: #2e7d32; cursor: pointer; flex-shrink: 0; }
-    body.modo-selecao .chk-pdf { display: inline-block; }
-    .nome { font-weight: 800; color: #ffffff !important; word-break: break-word; font-size: 14px; }
-    .meta { font-size: 12px; color: rgba(255, 255, 255, 0.90) !important; margin-top: 3px; }
-    .acoes { display: flex; gap: 6px; }
-    .vazio { text-align: center; color: rgba(255, 255, 255, 0.92); padding: 16px; font-weight: 600; font-size: 13.5px; }
+    .btn-betha { background-color: #1b5e20; font-size: clamp(16px, 3.6vw, 20px); padding: 17px 14px; }
+    .btn-betha:hover { background-color: #144718; }
+    .btn-whats { background-color: #128c7e; font-size: clamp(15.5px, 3.5vw, 19px); padding: 16px 14px; }
+    .btn-whats:hover { background-color: #0b6b60; }
+    .erro { color: #b71c1c; background: rgba(255,255,255,0.94); padding: 6px 10px; border-radius: 6px; font-size: 13px; margin-top: 8px; display: none; font-weight: bold; }
+    #telaSucesso { display: none; text-align: center; background: rgba(255,255,255,0.92); border-radius: 12px; padding: 22px; }
+    .msg-sucesso { color: #1b5e20; font-size: clamp(15px, 3.8vw, 20px); line-height: 1.35; text-align: justify; text-align-last: center; margin: 0; font-weight: 800; }
+    @media (max-width: 520px) {
+      .container { padding: 22px 12px; }
+      h2 { font-size: 22px; letter-spacing: -0.3px; }
+      p.sub { font-size: 15px; }
+      .msg-sucesso { font-size: 15px; }
+      .btn-acao { gap: 6px; padding: 15px 10px; }
+      .btn-betha, .btn-whats { font-size: clamp(13px, 3.7vw, 15.5px); letter-spacing: -0.15px; }
+      .linha-grid, .linha-cidade { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div id="bg-layer" aria-hidden="true">
-    <img src="SALTO.jpg" alt="" fetchpriority="high" decoding="async">
+    <picture>
+      <source media="(max-width: 900px) and (orientation: portrait)" srcset="fundo-celular.jpeg?v=6">
+      <img src="praca.jpg" alt="" fetchpriority="high" decoding="async">
+    </picture>
   </div>
-  <div id="caixaPrincipal">
-    <h2>Declarações Eletrônicas de Dados Cadastrais Preenchidas - Setor de Tributação - Prefeitura de Quilombo/SC</h2>
-
-    <div id="erro" class="erro"></div>
-
-    <div id="loginBox">
-      <div class="linha-login">
-        <div class="campo-senha">
-          <input type="password" id="senha" placeholder="Senha de acesso" autocomplete="current-password" onkeydown="if(event.key==='Enter') entrar()">
-          <button type="button" class="btn-olho" id="btnOlho" aria-label="Mostrar ou ocultar senha" onclick="alternarSenha()">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-          </button>
-        </div>
-        <button type="button" id="btnEntrar" onclick="entrar()">Acessar</button>
-      </div>
-    </div>
-
-    <div id="painel">
-      <div class="linha">
-        <input type="text" id="busca" placeholder="Buscar por nome, razão social, CPF ou CNPJ..." oninput="filtrarDebounced()">
-        <div class="linha-botoes">
-          <button type="button" onclick="carregarLista()">Atualizar</button>
-          <button type="button" class="btn-sec" id="btnSelecionar" onclick="alternarModoSelecao()">Selecionar arquivos</button>
-          <button type="button" class="btn-sec" onclick="sair()">Sair</button>
-        </div>
+  <div class="container">
+    <h2>Setor de Tributação<br>Prefeitura de Quilombo/SC</h2>
+    <p class="sub">Declaração Eletrônica de Dados Cadastrais</p>
+    <form id="meuForm" onsubmit="enviarDados(event)">
+      <label>O atendimento é para:</label>
+      <select id="tipo" onchange="mudarTipo()" required>
+        <option value="Pessoa Física">Pessoa Física (CPF)</option>
+        <option value="Empresa">Empresa / Pessoa Jurídica (CNPJ)</option>
+      </select>
+      <label id="lblNome">Nome completo:</label>
+      <input type="text" id="nome" required placeholder="Digite o nome completo">
+      <label id="lblDoc">CPF (somente os 11 números):</label>
+      <input type="text" id="documento" maxlength="11" required placeholder="Ex: 09877755544" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <div id="erroDoc" class="erro"></div>
+      <div id="campoNasc">
+        <label>Data de nascimento:</label>
+        <input type="text" id="nascimento" maxlength="10" required placeholder="DD/MM/AAAA" inputmode="numeric" oninput="mascaraData(this)">
+        <div id="erroNasc" class="erro"></div>
       </div>
 
-      <div id="barraSelecao" class="barra-selecao">
-        <span id="contadorSelecao" class="meta" style="margin:0;">0 selecionado(s)</span>
-        <div class="barra-selecao-acoes">
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(true)">Marcar todos</button>
-          <button type="button" class="btn-mini" onclick="selecionarTodosVisiveis(false)">Limpar</button>
-          <button type="button" class="btn-mini btn-baixar-sel" id="btnBaixarSelecionados" onclick="baixarSelecionados()" disabled>⬇️ Baixar selecionados</button>
-          <button type="button" class="btn-mini btn-excluir-sel" id="btnExcluirSelecionados" onclick="excluirSelecionados()" disabled>🗑️ Excluir selecionados</button>
+      <label>Tipo de endereço:</label>
+      <div class="caixa-area">
+        <label class="opcao-area">
+          <input type="radio" name="areaEndereco" id="chkRural" value="Área Rural" required onchange="selecionarArea('rural')">
+          <span>Área rural (interior)</span>
+        </label>
+        <label class="opcao-area">
+          <input type="radio" name="areaEndereco" id="chkUrbana" value="Área Urbana" required onchange="selecionarArea('urbana')">
+          <span>Área urbana</span>
+        </label>
+      </div>
+
+      <div id="blocoRural" class="bloco-endereco">
+        <label>Linha / Comunidade:</label>
+        <input type="text" id="ruralLinha" placeholder="Ex: Linha Barra Grande, Comunidade São Roque">
+        <div class="linha-cidade">
+          <div>
+            <label>Cidade:</label>
+            <input type="text" id="ruralCidade" value="Quilombo" placeholder="Ex: Quilombo">
+          </div>
+          <div>
+            <label>Estado:</label>
+            <select id="ruralUf">
+              <option value="SC" selected>SC</option>
+              <option value="PR">PR</option><option value="RS">RS</option>
+              <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+              <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+              <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+              <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+              <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+              <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option>
+              <option value="RN">RN</option><option value="RO">RO</option><option value="RR">RR</option>
+              <option value="SE">SE</option><option value="SP">SP</option><option value="TO">TO</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <div id="contador" class="meta"></div>
-      <div id="lista" class="lista"></div>
+      <div id="blocoUrbana" class="bloco-endereco">
+        <div class="linha-grid">
+          <div>
+            <label>Logradouro:</label>
+            <input type="text" id="urbLogradouro" placeholder="Ex: Rua XV de Novembro">
+          </div>
+          <div>
+            <label>Número:</label>
+            <input type="text" id="urbNumero" placeholder="Ex: 100">
+          </div>
+        </div>
+        <label>Bairro:</label>
+        <input type="text" id="urbBairro" placeholder="Ex: Centro">
+        <div class="linha-cidade">
+          <div>
+            <label>Cidade:</label>
+            <input type="text" id="urbCidade" value="Quilombo" placeholder="Ex: Quilombo">
+          </div>
+          <div>
+            <label>Estado:</label>
+            <select id="urbUf">
+              <option value="SC" selected>SC</option>
+              <option value="PR">PR</option><option value="RS">RS</option>
+              <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+              <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+              <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+              <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+              <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+              <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option>
+              <option value="RN">RN</option><option value="RO">RO</option><option value="RR">RR</option>
+              <option value="SE">SE</option><option value="SP">SP</option><option value="TO">TO</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="erroEnd" class="erro"></div>
+
+      <label>WhatsApp (com DDD, somente números):</label>
+      <input type="text" id="whatsapp" maxlength="11" required placeholder="Ex: 49999998888" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <label>E-mail:</label>
+      <input type="email" id="email" required placeholder="seuemail@exemplo.com">
+      <div id="blocoLgpd" class="lgpd">
+        <input type="checkbox" id="lgpd" required>
+        <label for="lgpd">Declaro que as informações prestadas são verdadeiras e autorizo o uso dos meus dados pessoais pela Prefeitura Municipal de Quilombo/SC exclusivamente para fins de cadastro e atendimento administrativo/tributário no Setor de Tributos, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</label>
+      </div>
+      <div id="erroGeral" class="erro"></div>
+      <button type="submit" id="btnEnviar">Registrar Dados</button>
+    </form>
+    <div id="telaSucesso">
+      <h3 class="msg-sucesso">✅ Declaração eletrônica de dados cadastrais preenchida e enviada ao setor responsável!</h3>
+      <div style="height: 16px;"></div>
+      <a id="linkBtnBetha" href="https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==" target="_top" class="btn-acao btn-betha"><span aria-hidden="true">🏛️</span><span class="txt-btn">Guias de IPTU / Receitas Diversas</span></a>
+      <a id="linkBtnWhats" href="https://wa.me/554998402084" target="_blank" rel="noopener noreferrer" class="btn-acao btn-whats"><span aria-hidden="true">💬</span><span class="txt-btn">WhatsApp do Setor de Tributação</span></a>
     </div>
   </div>
-
   <script>
-    const URL_API_PDF = "https://script.google.com/macros/s/AKfycby2hWFpRIonkBds4AiWjPbUj_yQhUTb4yDI5X0KEGC05XakJnpiNL6UvfX-gfE4pYBUxA/exec";
-    const TAMANHO_LOTE_EXCLUSAO = 5;
-    const INTERVALO_ENTRE_LOTES_MS = 450;
-    const MAX_TENTATIVAS_LOTE = 2;
-    const ICONE_OLHO_ABERTO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-    const ICONE_OLHO_FECHADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+    const URL_API_SCRIPT = "https://script.google.com/macros/s/AKfycbyUS2JM9vXjKnC93wymB7yCIRGy6tiO1Zvmk6kiPtiJ9TOTBdGCx-PWltAk1zmji_KX1g/exec";
+    const URL_PORTAL_BETHA = "https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==";
+    const URL_WHATSAPP_SETOR = "https://wa.me/554998402084";
 
-    let senhaAtual = "", timerBusca = null, todosArquivos = [], arquivosVisiveis = [], selecionadosIds = new Set(), modoSelecao = false;
-    let filaExclusao = [], processandoFilaExclusao = false;
-
-    function esperar(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-    function alternarSenha() {
-      const input = document.getElementById("senha"), btn = document.getElementById("btnOlho"), mostrar = input.type === "password";
-      input.type = mostrar ? "text" : "password";
-      btn.innerHTML = mostrar ? ICONE_OLHO_FECHADO : ICONE_OLHO_ABERTO;
-      input.focus();
-    }
-    function mostrarErro(msg) { const el = document.getElementById("erro"); el.innerText = msg; el.style.display = msg ? "block" : "none"; }
-    function mostrarStatusLote() {}
-
-    function chamarJsonp(params) {
-      return new Promise((resolve, reject) => {
-        const cb = "cbPainel_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-        const script = document.createElement("script");
-        const timer = setTimeout(() => { limpar(); reject(new Error("Tempo esgotado ao conectar.")); }, 20000);
-        function limpar() { clearTimeout(timer); delete window[cb]; if (script.parentNode) script.parentNode.removeChild(script); }
-        window[cb] = (dados) => { limpar(); resolve(dados); };
-        script.onerror = () => { limpar(); reject(new Error("Falha ao carregar script do Apps Script.")); };
-        const qs = new URLSearchParams({ ...params, callback: cb });
-        script.src = URL_API_PDF + "?" + qs.toString();
-        document.body.appendChild(script);
-      });
-    }
-
-    async function chamarApi(payload) {
-      if (payload.acao === "listar") return await chamarJsonp({ acao: "listar", senha: payload.senha });
-      try {
-        const res = await fetch(URL_API_PDF, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), keepalive: true });
-        const texto = await res.text();
-        return JSON.parse(texto);
-      } catch (_) {
-        const params = { acao: payload.acao, senha: payload.senha };
-        if (payload.id) params.id = payload.id;
-        if (payload.ids) params.ids = payload.ids.join(",");
-        if (payload.nomes) params.nomes = encodeURIComponent(JSON.stringify(payload.nomes));
-        return await chamarJsonp(params);
+    function mudarTipo() {
+      const tipo = document.getElementById("tipo").value;
+      const docInput = document.getElementById("documento");
+      docInput.value = "";
+      document.getElementById("erroDoc").style.display = "none";
+      document.getElementById("erroNasc").style.display = "none";
+      if (tipo === "Empresa") {
+        document.getElementById("lblNome").innerText = "Razão Social / Nome da Empresa:";
+        document.getElementById("nome").placeholder = "Digite a Razão Social";
+        document.getElementById("lblDoc").innerText = "CNPJ (somente os 14 números):";
+        docInput.maxLength = 14;
+        docInput.placeholder = "Ex: 12345678000199";
+        document.getElementById("campoNasc").style.display = "none";
+        document.getElementById("nascimento").required = false;
+        document.getElementById("blocoLgpd").style.display = "none";
+        document.getElementById("lgpd").required = false;
+      } else {
+        document.getElementById("lblNome").innerText = "Nome completo:";
+        document.getElementById("nome").placeholder = "Digite o nome completo";
+        document.getElementById("lblDoc").innerText = "CPF (somente os 11 números):";
+        docInput.maxLength = 11;
+        docInput.placeholder = "Ex: 09877755544";
+        document.getElementById("campoNasc").style.display = "block";
+        document.getElementById("nascimento").required = true;
+        document.getElementById("blocoLgpd").style.display = "flex";
+        document.getElementById("lgpd").required = true;
       }
     }
 
-    async function entrar() {
-      const senha = document.getElementById("senha").value.trim();
-      if (!senha) return mostrarErro("Informe a senha.");
-      mostrarErro(""); mostrarStatusLote("");
-      const btn = document.getElementById("btnEntrar"); btn.disabled = true; btn.innerText = "Entrando...";
-      senhaAtual = senha;
-      const ok = await carregarLista();
-      btn.disabled = false; btn.innerText = "Acessar";
-      if (ok) {
-        document.getElementById("loginBox").style.display = "none";
-        document.getElementById("painel").style.display = "block";
-        document.getElementById("caixaPrincipal").classList.add("logado");
+    function selecionarArea(area) {
+      const ruralAtivo = area === "rural" && document.getElementById("chkRural").checked;
+      const urbanaAtiva = area === "urbana" && document.getElementById("chkUrbana").checked;
+
+      document.getElementById("blocoRural").style.display = ruralAtivo ? "block" : "none";
+      document.getElementById("blocoUrbana").style.display = urbanaAtiva ? "block" : "none";
+
+      document.getElementById("ruralLinha").required = ruralAtivo;
+      document.getElementById("ruralCidade").required = ruralAtivo;
+      document.getElementById("ruralUf").required = ruralAtivo;
+
+      document.getElementById("urbLogradouro").required = urbanaAtiva;
+      document.getElementById("urbNumero").required = urbanaAtiva;
+      document.getElementById("urbBairro").required = urbanaAtiva;
+      document.getElementById("urbCidade").required = urbanaAtiva;
+      document.getElementById("urbUf").required = urbanaAtiva;
+
+      document.getElementById("erroEnd").style.display = "none";
+    }
+
+    function mascaraData(campo) {
+      let v = campo.value.replace(/\D/g, '').slice(0, 8);
+      if (v.length >= 3) v = v.replace(/^(\d{2})(\d)/, '$1/$2');
+      if (v.length >= 5) v = v.replace(/^(\d{2})\/(\d{2})(\d)/, '$1/$2/$3');
+      campo.value = v;
+    }
+
+    function validarDataNascimento(valor) {
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(valor.trim());
+      if (!match) return "Informe a data completa no formato DD/MM/AAAA (ano com 4 dígitos).";
+      const dia = Number(match[1]);
+      const mes = Number(match[2]);
+      const ano = Number(match[3]);
+      const anoAtual = new Date().getFullYear();
+
+      if (ano < 1900 || ano > anoAtual) {
+        return "Ano de nascimento inválido. Use um ano entre 1900 e " + anoAtual + ".";
       }
-    }
+      if (mes < 1 || mes > 12) return "Mês de nascimento inválido.";
 
-    function sair() {
-      senhaAtual = ""; todosArquivos = []; arquivosVisiveis = []; selecionadosIds.clear(); filaExclusao = [];
-      definirModoSelecao(false); mostrarStatusLote("");
-      const input = document.getElementById("senha"); input.value = ""; input.type = "password";
-      document.getElementById("btnOlho").innerHTML = ICONE_OLHO_ABERTO;
-      document.getElementById("painel").style.display = "none";
-      document.getElementById("loginBox").style.display = "block"; document.getElementById("caixaPrincipal").classList.remove("logado");
-      document.getElementById("lista").innerHTML = "";
-    }
-
-    function normalizarTexto(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
-    function apenasDigitos(s) { return String(s || "").replace(/\D/g, ""); }
-
-    function filtrarArquivos(arquivos, termo) {
-      const limpo = normalizarTexto(termo);
-      if (!limpo) return arquivos;
-      const digitosBusca = apenasDigitos(termo);
-      return arquivos.filter(arq => {
-        const camposTexto = [arq.nome, arq.contribuinte, arq.razaoSocial, arq.cpf, arq.cnpj, arq.documento].map(normalizarTexto).join(" ");
-        const digitosItem = [arq.nome, arq.cpf, arq.cnpj, arq.documento].map(apenasDigitos).join(" ");
-        return camposTexto.includes(limpo) || (digitosBusca.length > 0 && digitosItem.includes(digitosBusca));
-      });
-    }
-
-    function filtrarDebounced() {
-      clearTimeout(timerBusca);
-      timerBusca = setTimeout(() => renderizarLista(filtrarArquivos(todosArquivos, document.getElementById("busca").value.trim())), 150);
-    }
-
-    async function carregarLista() {
-      const termo = document.getElementById("busca").value.trim();
-      const listaEl = document.getElementById("lista");
-      listaEl.innerHTML = '<div class="vazio">Carregando PDF(s)</div>';
-      try {
-        const dados = await chamarApi({ acao: "listar", senha: senhaAtual });
-        if (!dados.ok) { mostrarErro(dados.erro || "Falha ao carregar."); listaEl.innerHTML = ""; return false; }
-        todosArquivos = dados.arquivos || [];
-        const idsAtuais = new Set(todosArquivos.map(a => String(a.id)));
-        for (const id of Array.from(selecionadosIds)) if (!idsAtuais.has(id)) selecionadosIds.delete(id);
-        renderizarLista(filtrarArquivos(todosArquivos, termo));
-        return true;
-      } catch (err) {
-        mostrarErro("Erro de conexão: " + err.message); listaEl.innerHTML = ""; return false;
+      const data = new Date(ano, mes - 1, dia);
+      if (
+        data.getFullYear() !== ano ||
+        data.getMonth() !== mes - 1 ||
+        data.getDate() !== dia
+      ) {
+        return "Data de nascimento inexistente.";
       }
+      if (data > new Date()) return "A data de nascimento não pode estar no futuro.";
+      return "";
     }
 
-    function atualizarContadores() {
-      const totalTela = arquivosVisiveis.length;
-      const marcadosTela = arquivosVisiveis.filter(a => selecionadosIds.has(String(a.id))).length;
-      document.getElementById("contador").innerText = `${totalTela} PDF(s) encontrado(s)`;
-      document.getElementById("contadorSelecao").innerText = `${marcadosTela} selecionado(s)`;
-      document.getElementById("btnBaixarSelecionados").disabled = marcadosTela === 0;
-      document.getElementById("btnExcluirSelecionados").disabled = marcadosTela === 0;
-    }
+    function enviarDados(e) {
+      e.preventDefault();
+      const tipo = document.getElementById("tipo").value;
+      const doc = document.getElementById("documento").value;
+      const nasc = document.getElementById("nascimento").value;
+      const ruralAtivo = document.getElementById("chkRural").checked;
+      const urbanaAtiva = document.getElementById("chkUrbana").checked;
 
-    function definirModoSelecao(ativo) {
-      modoSelecao = ativo;
-      document.body.classList.toggle("modo-selecao", ativo);
-      document.getElementById("barraSelecao").classList.toggle("ativa", ativo);
-      document.getElementById("btnSelecionar").innerText = ativo ? "Cancelar seleção" : "Selecionar arquivos";
-      if (!ativo) selecionadosIds.clear();
-      renderizarLista(arquivosVisiveis);
-    }
-    function alternarModoSelecao() { definirModoSelecao(!modoSelecao); }
-    function alternarSelecao(id, checked) { const k = String(id); if (checked) selecionadosIds.add(k); else selecionadosIds.delete(k); atualizarContadores(); }
-    function selecionarTodosVisiveis(marcar) { arquivosVisiveis.forEach(a => { const k = String(a.id); if (marcar) selecionadosIds.add(k); else selecionadosIds.delete(k); }); renderizarLista(arquivosVisiveis); }
+      const erroDoc = document.getElementById("erroDoc");
+      const erroNasc = document.getElementById("erroNasc");
+      const erroEnd = document.getElementById("erroEnd");
+      const erroGeral = document.getElementById("erroGeral");
 
-    function renderizarLista(arquivos) {
-      arquivosVisiveis = arquivos || [];
-      const listaEl = document.getElementById("lista");
-      atualizarContadores();
-      if (!arquivosVisiveis.length) {
-        const termo = document.getElementById("busca").value.trim();
-        listaEl.innerHTML = termo ? '<div class="vazio">Nenhum PDF encontrado para esse filtro.</div>' : "";
+      erroDoc.style.display = "none";
+      erroNasc.style.display = "none";
+      erroEnd.style.display = "none";
+      erroGeral.style.display = "none";
+
+      if (tipo === "Pessoa Física" && doc.length !== 11) {
+        erroDoc.innerText = "O CPF deve conter exatamente 11 números.";
+        erroDoc.style.display = "block";
         return;
       }
-      listaEl.innerHTML = arquivosVisiveis.map(arq => {
-        const docExtra = [arq.cpf, arq.cnpj, arq.documento].filter(Boolean).join(" • ");
-        const checked = selecionadosIds.has(String(arq.id)) ? "checked" : "";
-        return `<div class="item"><div class="item-esq"><input type="checkbox" class="chk-pdf" ${checked} aria-label="Selecionar ${escapeHtml(arq.nome)}" onchange="alternarSelecao('${escapeJs(arq.id)}', this.checked)"><div><div class="nome">${escapeHtml(arq.nome)}</div><div class="meta">Atualizado: ${escapeHtml(arq.atualizadoEm)} • ${arq.tamanhoKb} KB${docExtra ? ` • ${escapeHtml(docExtra)}` : ""}</div></div></div><div class="acoes"><button type="button" class="btn-sec" onclick="abrirPdf('${escapeJs(arq.id)}')">👁️ Abrir</button></div></div>`;
-      }).join("");
-    }
-
-    function dispararDownloadBlob(blob, nome) {
-      const url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = nome.toLowerCase().endsWith(".pdf") ? nome : nome + ".pdf";
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
-    }
-
-    async function buscarPdfBlob(id) {
-      const dados = await chamarApi({ acao: "baixar", senha: senhaAtual, id });
-      if (!dados.ok || !dados.base64) throw new Error(dados.erro || "Não foi possível obter o PDF.");
-      const bin = atob(dados.base64), bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new Blob([bytes], { type: "application/pdf" });
-    }
-
-    async function abrirPdf(id) {
-      mostrarErro("");
-      try { const blob = await buscarPdfBlob(id); const url = URL.createObjectURL(blob); window.open(url, "_blank"); setTimeout(() => URL.revokeObjectURL(url), 60000); }
-      catch (err) { mostrarErro("Erro ao abrir PDF: " + err.message); }
-    }
-
-    function baixarSelecionados() {
-      mostrarErro("");
-      const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
-      if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para baixar.");
-      for (const arq of alvo) selecionadosIds.delete(String(arq.id));
-      atualizarContadores();
-      setTimeout(async () => {
-        for (let i = 0; i < alvo.length; i++) {
-          const arq = alvo[i];
-          try { dispararDownloadBlob(await buscarPdfBlob(arq.id), arq.nome); } catch (err) { console.error("Falha ao baixar em segundo plano:", arq.nome, err); }
-          if (i < alvo.length - 1) await esperar(350);
-        }
-      }, 0);
-    }
-
-    async function excluirLoteComRetry(fatia, senha) {
-      let ultimoErro = null;
-      for (let tentativa = 1; tentativa <= MAX_TENTATIVAS_LOTE; tentativa++) {
-        try {
-          const res = await chamarApi({
-            acao: "excluir",
-            senha: senha,
-            ids: fatia.map(a => a.id),
-            nomes: fatia.map(a => a.nome)
-          });
-          if (res && res.ok) {
-            if (Array.isArray(res.falhas) && res.falhas.length > 0 && tentativa < MAX_TENTATIVAS_LOTE) {
-              await esperar(600 * tentativa);
-              continue;
-            }
-            return res;
-          }
-          ultimoErro = new Error((res && res.erro) || "Falha na exclusão.");
-        } catch (err) {
-          ultimoErro = err;
-        }
-        if (tentativa < MAX_TENTATIVAS_LOTE) await esperar(600 * tentativa);
+      if (tipo === "Empresa" && doc.length !== 14) {
+        erroDoc.innerText = "O CNPJ deve conter exatamente 14 números.";
+        erroDoc.style.display = "block";
+        return;
       }
-      throw ultimoErro || new Error("Falha após tentativas.");
-    }
-
-    async function processarFilaExclusao() {
-      if (processandoFilaExclusao) return;
-      processandoFilaExclusao = true;
-      let falhasAcumuladas = 0;
-
-      while (filaExclusao.length > 0) {
-        const trabalho = filaExclusao.shift();
-        for (let i = 0; i < trabalho.itens.length; i += TAMANHO_LOTE_EXCLUSAO) {
-          const fatia = trabalho.itens.slice(i, i + TAMANHO_LOTE_EXCLUSAO);
-          try {
-            const res = await excluirLoteComRetry(fatia, trabalho.senha);
-            if (Array.isArray(res.falhas)) falhasAcumuladas += res.falhas.length;
-          } catch (_) {
-            falhasAcumuladas += fatia.length;
-          }
-          if (i + TAMANHO_LOTE_EXCLUSAO < trabalho.itens.length) {
-            await esperar(INTERVALO_ENTRE_LOTES_MS);
-          }
+      if (tipo === "Pessoa Física") {
+        const msgNasc = validarDataNascimento(nasc);
+        if (msgNasc) {
+          erroNasc.innerText = msgNasc;
+          erroNasc.style.display = "block";
+          return;
         }
-        if (filaExclusao.length > 0) await esperar(INTERVALO_ENTRE_LOTES_MS);
+      }
+      if (!ruralAtivo && !urbanaAtiva) {
+        erroEnd.innerText = "Marque se você reside em área rural ou em área urbana.";
+        erroEnd.style.display = "block";
+        return;
       }
 
-      processandoFilaExclusao = false;
-      if (falhasAcumuladas > 0) {
-        mostrarErro(`Exclusão em segundo plano com falha em ${falhasAcumuladas} arquivo(s). Clique em Atualizar para conferir.`);
+      let enderecoMontado = "";
+      let dadosEnderecoExtra = {};
+
+      if (ruralAtivo) {
+        const linha = document.getElementById("ruralLinha").value.trim();
+        const cidade = document.getElementById("ruralCidade").value.trim();
+        const uf = document.getElementById("ruralUf").value.trim();
+        if (linha.length < 3 || cidade.length < 2 || !uf) {
+          erroEnd.innerText = "Preencha Linha / Comunidade, Cidade e Estado.";
+          erroEnd.style.display = "block";
+          return;
+        }
+        enderecoMontado = `${linha}, ${cidade}, ${uf}`;
+        dadosEnderecoExtra = { zona: "Área Rural", linha: linha, cidade: cidade, uf: uf };
+      } else {
+        const logradouro = document.getElementById("urbLogradouro").value.trim();
+        const numero = document.getElementById("urbNumero").value.trim();
+        const bairro = document.getElementById("urbBairro").value.trim();
+        const cidade = document.getElementById("urbCidade").value.trim();
+        const uf = document.getElementById("urbUf").value.trim();
+        if (logradouro.length < 3 || !numero || bairro.length < 2 || cidade.length < 2 || !uf) {
+          erroEnd.innerText = "Preencha Logradouro, Número, Bairro, Cidade e Estado.";
+          erroEnd.style.display = "block";
+          return;
+        }
+        enderecoMontado = `${logradouro}, ${numero}, ${bairro}, ${cidade}, ${uf}`;
+        dadosEnderecoExtra = { zona: "Área Urbana", logradouro: logradouro, numero: numero, bairro: bairro, cidade: cidade, uf: uf };
       }
+
+      const btn = document.getElementById("btnEnviar");
+      btn.disabled = true;
+      btn.innerText = "Registrando cadastro...";
+      const dados = Object.assign({
+        tipo: tipo,
+        nome: document.getElementById("nome").value,
+        documento: doc,
+        nascimento: tipo === "Pessoa Física" ? nasc : "",
+        endereco: enderecoMontado,
+        whatsapp: document.getElementById("whatsapp").value,
+        email: document.getElementById("email").value
+      }, dadosEnderecoExtra);
+
+      document.getElementById("linkBtnBetha").href = URL_PORTAL_BETHA;
+      document.getElementById("linkBtnWhats").href = URL_WHATSAPP_SETOR;
+      document.getElementById("meuForm").style.display = "none";
+      document.getElementById("telaSucesso").style.display = "block";
+
+      fetch(URL_API_SCRIPT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(dados),
+        keepalive: true
+      }).catch(function(err) {
+        console.error("Erro ao registrar no Apps Script:", err);
+      });
     }
-
-    function excluirSelecionados() {
-      mostrarErro("");
-      const alvo = arquivosVisiveis.filter(arq => selecionadosIds.has(String(arq.id)));
-      if (!alvo.length) return mostrarErro("Marque pelo menos um PDF para excluir.");
-
-      const idsAlvo = new Set(alvo.map(a => String(a.id)));
-      for (const id of idsAlvo) selecionadosIds.delete(id);
-      todosArquivos = todosArquivos.filter(a => !idsAlvo.has(String(a.id)));
-      renderizarLista(filtrarArquivos(todosArquivos, document.getElementById("busca").value.trim()));
-
-      filaExclusao.push({ senha: senhaAtual, itens: alvo });
-      setTimeout(() => processarFilaExclusao(), 0);
-    }
-
-    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
-    function escapeJs(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
   </script>
 </body>
 </html>
