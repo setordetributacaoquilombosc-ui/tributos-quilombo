@@ -53,22 +53,22 @@
     }
     .topo-onda {
       width: 100%;
-      max-width: 820px;
-      margin: 0 auto 16px;
+      max-width: 390px;
+      margin: 0 auto 18px;
       background: #ffffff;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
       overflow: hidden;
     }
     .logo-topo {
       width: 100%;
-      height: clamp(104px, 18vw, 178px);
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 4px 10px 0;
+      padding: 0;
       margin: 0;
       box-sizing: border-box;
       background: #ffffff;
@@ -77,14 +77,15 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      transform: scale(1.22);
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.62);
       transform-origin: center center;
     }
     .onda-svg {
       display: block;
       width: 100%;
-      height: clamp(44px, 7.5vw, 88px);
+      height: 36px;
       margin-top: -2px;
       background: #ffffff;
     }
@@ -119,10 +120,10 @@
     @media (max-width: 640px) {
       body { padding: 0; }
       .container { padding: 0 10px 56px; border-left: none; border-right: none; box-shadow: none; }
-      .topo-onda { border-radius: 0; margin-bottom: 14px; }
-      .logo-topo { height: clamp(92px, 28vw, 142px); padding: 2px 6px 0; }
-      .logo-topo img { transform: scale(1.16); }
-      .onda-svg { height: clamp(38px, 11vw, 66px); }
+      .topo-onda { max-width: 275px; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; margin-bottom: 14px; }
+      .logo-topo { height: 84px; }
+      .logo-topo img { transform: scale(1.52); }
+      .onda-svg { height: 28px; }
       h2 { font-size: 22px; letter-spacing: -0.3px; }
       p.sub { font-size: 15px; }
       .msg-sucesso { font-size: 15px; }
@@ -388,49 +389,4 @@
       let dadosEnderecoExtra = {};
 
       if (ruralAtivo) {
-        const linha = document.getElementById("ruralLinha").value.trim();
-        const cidade = document.getElementById("ruralCidade").value.trim();
-        const uf = document.getElementById("ruralUf").value.trim();
-        if (linha.length < 3 || cidade.length < 2 || !uf) {
-          erroEnd.innerText = "Preencha Linha / Comunidade, Cidade e Estado.";
-          erroEnd.style.display = "block";
-          return;
-        }
-        enderecoMontado = `${linha}, ${cidade}, ${uf}`;
-        dadosEnderecoExtra = { zona: "Área Rural", linha: linha, cidade: cidade, uf: uf };
-      } else {
-        const logradouro = document.getElementById("urbLogradouro").value.trim();
-        const numero = document.getElementById("urbNumero").value.trim();
-        const bairro = document.getElementById("urbBairro").value.trim();
-        const cidade = document.getElementById("urbCidade").value.trim();
-        const uf = document.getElementById("urbUf").value.trim();
-        if (logradouro.length < 3 || !numero || bairro.length < 2 || cidade.length < 2 || !uf) {
-          erroEnd.innerText = "Preencha Logradouro, Número, Bairro, Cidade e Estado.";
-          erroEnd.style.display = "block";
-          return;
-        }
-        enderecoMontado = `${logradouro}, ${numero}, ${bairro}, ${cidade}, ${uf}`;
-        dadosEnderecoExtra = { zona: "Área Urbana", logradouro: logradouro, numero: numero, bairro: bairro, cidade: cidade, uf: uf };
-      }
-
-      const btn = document.getElementById("btnEnviar");
-      btn.disabled = true;
-      btn.innerText = "Registrando cadastro...";
-      const dados = Object.assign({
-        tipo: tipo,
-        nome: document.getElementById("nome").value,
-        documento: doc,
-        nascimento: tipo === "Pessoa Física" ? nasc : "",
-        endereco: enderecoMontado,
-        whatsapp: document.getElementById("whatsapp").value,
-        email: document.getElementById("email").value
-      }, dadosEnderecoExtra);
-
-      document.getElementById("linkBtnBetha").href = URL_PORTAL_BETHA;
-      document.getElementById("linkBtnWhats").href = URL_WHATSAPP_SETOR;
-      document.getElementById("meuForm").style.display = "none";
-      document.getElementById("telaSucesso").style.display = "block";
-
-      fetch(URL_API_SCRIPT, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset
+        const linha = document.getElementById
