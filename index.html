@@ -21,8 +21,6 @@
       color: #fff;
       min-height: 100dvh;
       box-sizing: border-box;
-      display: flex;
-      justify-content: center;
     }
     .container {
       position: relative;
@@ -30,8 +28,9 @@
       width: 100%;
       max-width: 100%;
       min-height: 100dvh;
-      margin: 0;
-      background:
+      margin: 0 auto;
+      background-color: #0b1f30;
+      background-image:
         radial-gradient(ellipse 140% 24% at 50% 100%, rgba(41, 137, 216, 0.28) 0%, rgba(41, 137, 216, 0.12) 48%, rgba(11, 31, 48, 0) 78%),
         linear-gradient(180deg, #0b1f30 0%, #0d263a 65%, #091d2e 100%);
       padding: 0 clamp(12px, 3vw, 28px) 64px;
@@ -53,7 +52,7 @@
     }
     .topo-onda {
       width: 100%;
-      max-width: 680px;
+      max-width: 740px;
       margin: 0 auto 18px;
       background: #ffffff;
       border-bottom-left-radius: 18px;
@@ -63,12 +62,14 @@
     }
     .logo-topo {
       width: 100%;
-      height: 156px;
+      aspect-ratio: 16 / 5;
+      min-height: 152px;
+      max-height: 228px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 6px 18px 0;
+      padding: 8px 24px 0;
       margin: 0;
       box-sizing: border-box;
       background: #ffffff;
@@ -79,13 +80,13 @@
       height: 100%;
       object-fit: contain;
       object-position: center;
-      transform: scale(1.28);
+      transform: scale(1.22);
       transform-origin: center center;
     }
     .onda-svg {
       display: block;
       width: 100%;
-      height: 44px;
+      height: 46px;
       margin-top: -2px;
       background: #ffffff;
     }
@@ -106,4 +107,341 @@
     .lgpd label { margin: 0; font-weight: 600; color: #000; text-shadow: none; text-align: justify; text-justify: inter-word; flex: 1; }
     button, .btn-acao { display: block; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
     .btn-acao { display: flex; align-items: center; gap: 8px; padding: 16px 14px; white-space: nowrap; overflow: hidden; }
-    .btn-acao .txt-btn { flex: 1;
+    .btn-acao .txt-btn { flex: 1; text-align: justify; text-align-last: justify; overflow: hidden; text-overflow: ellipsis; }
+    button { background-color: #1b5e20; margin-top: 25px; }
+    button:hover { background-color: #144718; }
+    button:disabled { background-color: #8f9891; cursor: not-allowed; }
+    .btn-betha { background-color: #1b5e20; font-size: clamp(16px, 3.6vw, 20px); padding: 17px 14px; }
+    .btn-betha:hover { background-color: #144718; }
+    .btn-whats { background-color: #128c7e; font-size: clamp(15.5px, 3.5vw, 19px); padding: 16px 14px; }
+    .btn-whats:hover { background-color: #0b6b60; }
+    .erro { color: #b71c1c; background: rgba(255,255,255,0.97); border: 1px solid rgba(183, 28, 28, 0.45); padding: 6px 10px; border-radius: 6px; font-size: 13px; margin-top: 8px; display: none; font-weight: bold; }
+    #telaSucesso { display: none; text-align: center; background: rgba(242,245,243,0.96); border-radius: 12px; padding: 22px; }
+    .msg-sucesso { color: #1b5e20; font-size: clamp(15px, 3.8vw, 20px); line-height: 1.35; text-align: justify; text-align-last: center; margin: 0; font-weight: 800; }
+    @media (max-width: 640px) {
+      body { padding: 0; }
+      .container { padding: 0 10px 56px; border-left: none; border-right: none; box-shadow: none; }
+      .topo-onda { max-width: 96vw; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; margin-bottom: 14px; }
+      .logo-topo { aspect-ratio: 16 / 6; min-height: 112px; max-height: 156px; padding: 6px 14px 0; }
+      .logo-topo img { transform: scale(1.15); }
+      .onda-svg { height: 36px; }
+      h2 { font-size: 22px; letter-spacing: -0.3px; }
+      p.sub { font-size: 15px; }
+      .msg-sucesso { font-size: 15px; }
+      .btn-acao { gap: 6px; padding: 15px 10px; }
+      .btn-betha, .btn-whats { font-size: clamp(13px, 3.7vw, 15.5px); letter-spacing: -0.15px; }
+      .linha-grid, .linha-cidade { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topo-onda">
+      <div class="logo-topo">
+        <img src="LOGO QUILOMBO" data-ext-idx="0" onerror="var exts=['LOGO QUILOMBO.png','LOGO QUILOMBO.jpg','LOGO QUILOMBO.jpeg','LOGO QUILOMBO.webp'];var i=Number(this.dataset.extIdx||0);if(i<exts.length){this.dataset.extIdx=i+1;this.src=exts[i];}" alt="Município de Quilombo - Terra boa para se viver, água boa para se beber!">
+      </div>
+      <svg class="onda-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 L 1200 0 L 1200 44 C 1020 148, 760 12, 540 112 C 320 202, 140 118, 0 58 Z" fill="#ffffff"></path>
+        <path d="M0 58 C 140 118, 320 202, 540 112 C 760 12, 1020 148, 1200 44 L 1200 148 C 990 218, 740 82, 500 156 C 290 218, 120 156, 0 116 Z" fill="#1e6aa8" fill-opacity="0.72"></path>
+        <path d="M0 116 C 120 156, 290 218, 500 156 C 740 82, 990 218, 1200 148 L 1200 180 L 0 180 Z" fill="#0b1f30"></path>
+      </svg>
+    </div>
+    <h2>Setor de Tributação</h2>
+    <p class="sub">Declaração Eletrônica de Dados Cadastrais</p>
+    <form id="meuForm" onsubmit="enviarDados(event)">
+      <label>O atendimento é para:</label>
+      <select id="tipo" onchange="mudarTipo()" required>
+        <option value="Pessoa Física">Pessoa Física (CPF)</option>
+        <option value="Empresa">Empresa / Pessoa Jurídica (CNPJ)</option>
+      </select>
+      <label id="lblNome">Nome completo:</label>
+      <input type="text" id="nome" required placeholder="Digite o nome completo">
+      <label id="lblDoc">CPF (somente os 11 números):</label>
+      <input type="text" id="documento" maxlength="11" required placeholder="Ex: 09877755544" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <div id="erroDoc" class="erro"></div>
+      <div id="campoNasc">
+        <label>Data de nascimento:</label>
+        <input type="text" id="nascimento" maxlength="10" required placeholder="DD/MM/AAAA" inputmode="numeric" oninput="mascaraData(this)">
+        <div id="erroNasc" class="erro"></div>
+      </div>
+
+      <label>Tipo de endereço:</label>
+      <div class="caixa-area">
+        <label class="opcao-area">
+          <input type="radio" name="areaEndereco" id="chkRural" value="Área Rural" required onchange="selecionarArea('rural')">
+          <span>Área rural (interior)</span>
+        </label>
+        <label class="opcao-area">
+          <input type="radio" name="areaEndereco" id="chkUrbana" value="Área Urbana" required onchange="selecionarArea('urbana')">
+          <span>Área urbana</span>
+        </label>
+      </div>
+
+      <div id="blocoRural" class="bloco-endereco">
+        <label>Linha / Comunidade:</label>
+        <input type="text" id="ruralLinha" placeholder="Ex: Linha Barra Grande, Comunidade São Roque">
+        <div class="linha-cidade">
+          <div>
+            <label>Cidade:</label>
+            <input type="text" id="ruralCidade" value="Quilombo" placeholder="Ex: Quilombo">
+          </div>
+          <div>
+            <label>Estado:</label>
+            <select id="ruralUf">
+              <option value="SC" selected>SC</option>
+              <option value="PR">PR</option><option value="RS">RS</option>
+              <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+              <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+              <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+              <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+              <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+              <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option>
+              <option value="RN">RN</option><option value="RO">RO</option><option value="RR">RR</option>
+              <option value="SE">SE</option><option value="SP">SP</option><option value="TO">TO</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="blocoUrbana" class="bloco-endereco">
+        <div class="linha-grid">
+          <div>
+            <label>Logradouro:</label>
+            <input type="text" id="urbLogradouro" placeholder="Ex: Rua XV de Novembro">
+          </div>
+          <div>
+            <label>Número:</label>
+            <input type="text" id="urbNumero" placeholder="Ex: 100">
+          </div>
+        </div>
+        <label>Bairro:</label>
+        <input type="text" id="urbBairro" placeholder="Ex: Centro">
+        <div class="linha-cidade">
+          <div>
+            <label>Cidade:</label>
+            <input type="text" id="urbCidade" value="Quilombo" placeholder="Ex: Quilombo">
+          </div>
+          <div>
+            <label>Estado:</label>
+            <select id="urbUf">
+              <option value="SC" selected>SC</option>
+              <option value="PR">PR</option><option value="RS">RS</option>
+              <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+              <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+              <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+              <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+              <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+              <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option>
+              <option value="RN">RN</option><option value="RO">RO</option><option value="RR">RR</option>
+              <option value="SE">SE</option><option value="SP">SP</option><option value="TO">TO</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="erroEnd" class="erro"></div>
+
+      <label>WhatsApp (com DDD, somente números):</label>
+      <input type="text" id="whatsapp" maxlength="11" required placeholder="Ex: 49999998888" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+      <label>E-mail:</label>
+      <input type="email" id="email" required placeholder="seuemail@exemplo.com">
+      <div id="blocoLgpd" class="lgpd">
+        <input type="checkbox" id="lgpd" required>
+        <label for="lgpd">Declaro que as informações prestadas são verdadeiras e autorizo o uso dos meus dados pessoais pela Prefeitura Municipal de Quilombo/SC exclusivamente para fins de cadastro e atendimento administrativo/tributário no Setor de Tributos, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</label>
+      </div>
+      <div id="erroGeral" class="erro"></div>
+      <button type="submit" id="btnEnviar">Registrar Dados</button>
+    </form>
+    <div id="telaSucesso">
+      <h3 class="msg-sucesso">✅ Declaração eletrônica de dados cadastrais preenchida e enviada ao setor responsável!</h3>
+      <div style="height: 16px;"></div>
+      <a id="linkBtnBetha" href="https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==" target="_top" class="btn-acao btn-betha"><span aria-hidden="true">🏛️</span><span class="txt-btn">Guias de IPTU / Receitas Diversas</span></a>
+      <a id="linkBtnWhats" href="https://wa.me/554998402084" target="_blank" rel="noopener noreferrer" class="btn-acao btn-whats"><span aria-hidden="true">💬</span><span class="txt-btn">WhatsApp do Setor de Tributação</span></a>
+    </div>
+  </div>
+  <script>
+    const URL_API_SCRIPT = "https://script.google.com/macros/s/AKfycbyUS2JM9vXjKnC93wymB7yCIRGy6tiO1Zvmk6kiPtiJ9TOTBdGCx-PWltAk1zmji_KX1g/exec";
+    const URL_PORTAL_BETHA = "https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==";
+    const URL_WHATSAPP_SETOR = "https://wa.me/554998402084";
+
+    function mudarTipo() {
+      const tipo = document.getElementById("tipo").value;
+      const docInput = document.getElementById("documento");
+      docInput.value = "";
+      document.getElementById("erroDoc").style.display = "none";
+      document.getElementById("erroNasc").style.display = "none";
+      if (tipo === "Empresa") {
+        document.getElementById("lblNome").innerText = "Razão Social / Nome da Empresa:";
+        document.getElementById("nome").placeholder = "Digite a Razão Social";
+        document.getElementById("lblDoc").innerText = "CNPJ (somente os 14 números):";
+        docInput.maxLength = 14;
+        docInput.placeholder = "Ex: 12345678000199";
+        document.getElementById("campoNasc").style.display = "none";
+        document.getElementById("nascimento").required = false;
+        document.getElementById("blocoLgpd").style.display = "none";
+        document.getElementById("lgpd").required = false;
+      } else {
+        document.getElementById("lblNome").innerText = "Nome completo:";
+        document.getElementById("nome").placeholder = "Digite o nome completo";
+        document.getElementById("lblDoc").innerText = "CPF (somente os 11 números):";
+        docInput.maxLength = 11;
+        docInput.placeholder = "Ex: 09877755544";
+        document.getElementById("campoNasc").style.display = "block";
+        document.getElementById("nascimento").required = true;
+        document.getElementById("blocoLgpd").style.display = "flex";
+        document.getElementById("lgpd").required = true;
+      }
+    }
+
+    function selecionarArea(area) {
+      const ruralAtivo = area === "rural" && document.getElementById("chkRural").checked;
+      const urbanaAtiva = area === "urbana" && document.getElementById("chkUrbana").checked;
+
+      document.getElementById("blocoRural").style.display = ruralAtivo ? "block" : "none";
+      document.getElementById("blocoUrbana").style.display = urbanaAtiva ? "block" : "none";
+
+      document.getElementById("ruralLinha").required = ruralAtivo;
+      document.getElementById("ruralCidade").required = ruralAtivo;
+      document.getElementById("ruralUf").required = ruralAtivo;
+
+      document.getElementById("urbLogradouro").required = urbanaAtiva;
+      document.getElementById("urbNumero").required = urbanaAtiva;
+      document.getElementById("urbBairro").required = urbanaAtiva;
+      document.getElementById("urbCidade").required = urbanaAtiva;
+      document.getElementById("urbUf").required = urbanaAtiva;
+
+      document.getElementById("erroEnd").style.display = "none";
+    }
+
+    function mascaraData(campo) {
+      let v = campo.value.replace(/\D/g, '').slice(0, 8);
+      if (v.length >= 3) v = v.replace(/^(\d{2})(\d)/, '$1/$2');
+      if (v.length >= 5) v = v.replace(/^(\d{2})\/(\d{2})(\d)/, '$1/$2/$3');
+      campo.value = v;
+    }
+
+    function validarDataNascimento(valor) {
+      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(valor.trim());
+      if (!match) return "Informe a data completa no formato DD/MM/AAAA (ano com 4 dígitos).";
+      const dia = Number(match[1]);
+      const mes = Number(match[2]);
+      const ano = Number(match[3]);
+      const anoAtual = new Date().getFullYear();
+
+      if (ano < 1900 || ano > anoAtual) {
+        return "Ano de nascimento inválido. Use um ano entre 1900 e " + anoAtual + ".";
+      }
+      if (mes < 1 || mes > 12) return "Mês de nascimento inválido.";
+
+      const data = new Date(ano, mes - 1, dia);
+      if (
+        data.getFullYear() !== ano ||
+        data.getMonth() !== mes - 1 ||
+        data.getDate() !== dia
+      ) {
+        return "Data de nascimento inexistente.";
+      }
+      if (data > new Date()) return "A data de nascimento não pode estar no futuro.";
+      return "";
+    }
+
+    function enviarDados(e) {
+      e.preventDefault();
+      const tipo = document.getElementById("tipo").value;
+      const doc = document.getElementById("documento").value;
+      const nasc = document.getElementById("nascimento").value;
+      const ruralAtivo = document.getElementById("chkRural").checked;
+      const urbanaAtiva = document.getElementById("chkUrbana").checked;
+
+      const erroDoc = document.getElementById("erroDoc");
+      const erroNasc = document.getElementById("erroNasc");
+      const erroEnd = document.getElementById("erroEnd");
+      const erroGeral = document.getElementById("erroGeral");
+
+      erroDoc.style.display = "none";
+      erroNasc.style.display = "none";
+      erroEnd.style.display = "none";
+      erroGeral.style.display = "none";
+
+      if (tipo === "Pessoa Física" && doc.length !== 11) {
+        erroDoc.innerText = "O CPF deve conter exatamente 11 números.";
+        erroDoc.style.display = "block";
+        return;
+      }
+      if (tipo === "Empresa" && doc.length !== 14) {
+        erroDoc.innerText = "O CNPJ deve conter exatamente 14 números.";
+        erroDoc.style.display = "block";
+        return;
+      }
+      if (tipo === "Pessoa Física") {
+        const msgNasc = validarDataNascimento(nasc);
+        if (msgNasc) {
+          erroNasc.innerText = msgNasc;
+          erroNasc.style.display = "block";
+          return;
+        }
+      }
+      if (!ruralAtivo && !urbanaAtiva) {
+        erroEnd.innerText = "Marque se você reside em área rural ou em área urbana.";
+        erroEnd.style.display = "block";
+        return;
+      }
+
+      let enderecoMontado = "";
+      let dadosEnderecoExtra = {};
+
+      if (ruralAtivo) {
+        const linha = document.getElementById("ruralLinha").value.trim();
+        const cidade = document.getElementById("ruralCidade").value.trim();
+        const uf = document.getElementById("ruralUf").value.trim();
+        if (linha.length < 3 || cidade.length < 2 || !uf) {
+          erroEnd.innerText = "Preencha Linha / Comunidade, Cidade e Estado.";
+          erroEnd.style.display = "block";
+          return;
+        }
+        enderecoMontado = `${linha}, ${cidade}, ${uf}`;
+        dadosEnderecoExtra = { zona: "Área Rural", linha: linha, cidade: cidade, uf: uf };
+      } else {
+        const logradouro = document.getElementById("urbLogradouro").value.trim();
+        const numero = document.getElementById("urbNumero").value.trim();
+        const bairro = document.getElementById("urbBairro").value.trim();
+        const cidade = document.getElementById("urbCidade").value.trim();
+        const uf = document.getElementById("urbUf").value.trim();
+        if (logradouro.length < 3 || !numero || bairro.length < 2 || cidade.length < 2 || !uf) {
+          erroEnd.innerText = "Preencha Logradouro, Número, Bairro, Cidade e Estado.";
+          erroEnd.style.display = "block";
+          return;
+        }
+        enderecoMontado = `${logradouro}, ${numero}, ${bairro}, ${cidade}, ${uf}`;
+        dadosEnderecoExtra = { zona: "Área Urbana", logradouro: logradouro, numero: numero, bairro: bairro, cidade: cidade, uf: uf };
+      }
+
+      const btn = document.getElementById("btnEnviar");
+      btn.disabled = true;
+      btn.innerText = "Registrando cadastro...";
+      const dados = Object.assign({
+        tipo: tipo,
+        nome: document.getElementById("nome").value,
+        documento: doc,
+        nascimento: tipo === "Pessoa Física" ? nasc : "",
+        endereco: enderecoMontado,
+        whatsapp: document.getElementById("whatsapp").value,
+        email: document.getElementById("email").value
+      }, dadosEnderecoExtra);
+
+      document.getElementById("linkBtnBetha").href = URL_PORTAL_BETHA;
+      document.getElementById("linkBtnWhats").href = URL_WHATSAPP_SETOR;
+      document.getElementById("meuForm").style.display = "none";
+      document.getElementById("telaSucesso").style.display = "block";
+
+      fetch(URL_API_SCRIPT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(dados),
+        keepalive: true
+      }).catch(function(err) {
+        console.error("Erro ao registrar no Apps Script:", err);
+      });
+    }
+  </script>
+</body>
+</html>
