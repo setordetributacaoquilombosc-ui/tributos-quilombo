@@ -6,53 +6,128 @@
   <link rel="icon" href="data:,">
   <title>Setor de Tributação — Prefeitura de Quilombo/SC</title>
   <style>
-    html { margin: 0; background-color: #2c352e; min-height: 100dvh; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #2c352e; border-top: 8px solid #1b5e20; margin: 0; padding: 28px 15px; color: #fff; position: relative; min-height: 100dvh; box-sizing: border-box; }
-    .container { position: relative; z-index: 1; max-width: 550px; margin: 0 auto; background: #2c352e; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 12px 10px 24px; border-radius: 0; box-shadow: none; border: none; box-sizing: border-box; color: #fff; }
-    h2 { color: #ffffff; text-align: center; margin-top: 5px; margin-bottom: 8px; font-size: clamp(24px, 5.8vw, 38px); line-height: 1.15; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,0.92), 0 0 4px rgba(0,0,0,0.98); white-space: nowrap; }
-    p.sub { text-align: justify; text-align-last: center; color: #ffffff; font-weight: 700; font-size: clamp(15px, 3.8vw, 23px); line-height: 1.25; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.28); padding-bottom: 15px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
-    label { display: block; font-weight: 800; margin-top: 15px; margin-bottom: 5px; font-size: 14px; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
-    input, select { width: 100%; padding: 12px; border: 1px solid rgba(0,0,0,0.32); border-radius: 8px; box-sizing: border-box; font-size: 15px; background: rgba(242, 245, 243, 0.95); color: #000; font-weight: 600; transition: 0.2s; }
-    input:focus, select:focus { border-color: #1b5e20; background: rgba(255, 255, 255, 0.99); outline: none; box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.28); }
-    .caixa-area { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .opcao-area { display: flex; align-items: center; gap: 10px; background: rgba(242, 245, 243, 0.94); border: 1px solid rgba(27, 94, 32, 0.45); padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 800; color: #000; cursor: pointer; text-shadow: none; margin: 0; }
-    .opcao-area input { width: auto; margin: 0; flex-shrink: 0; }
-    .bloco-endereco { display: none; margin-top: 8px; padding: 14px; border-radius: 10px; background: rgba(242, 245, 243, 0.88); border: 1px solid rgba(27, 94, 32, 0.35); color: #000; }
-    .bloco-endereco label { color: #0b330f; text-shadow: none; }
+    :root {
+      --topografia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900' viewBox='0 0 1440 900'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23232b25'/%3E%3Cstop offset='55%25' stop-color='%232c352e'/%3E%3Cstop offset='100%25' stop-color='%231c231e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23bg)'/%3E%3Cg fill='none' stroke='%239ab5a1' stroke-opacity='0.09' stroke-width='1.4'%3E%3Cpath d='M-80 180 C 220 90, 480 270, 820 165 S 1260 110, 1540 220'/%3E%3Cpath d='M-80 250 C 250 175, 520 340, 860 235 S 1290 185, 1540 295'/%3E%3Cpath d='M-80 540 C 260 440, 560 630, 910 515 S 1280 470, 1540 580'/%3E%3Cpath d='M-80 620 C 290 535, 590 710, 950 595 S 1310 555, 1540 660'/%3E%3Cpath d='M-80 780 C 310 700, 620 845, 980 755 S 1320 730, 1540 815'/%3E%3C/g%3E%3Ccircle cx='1180' cy='140' r='260' fill='%231b5e20' fill-opacity='0.14'/%3E%3Ccircle cx='220' cy='780' r='310' fill='%234f6d58' fill-opacity='0.08'/%3E%3C/svg%3E");
+    }
+    html { margin: 0; background-color: #232b25; min-height: 100dvh; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #232b25;
+      background-image: var(--topografia);
+      background-size: cover;
+      background-position: center top;
+      border-top: 6px solid #2e7d32;
+      margin: 0;
+      padding: 28px 15px;
+      color: #162019;
+      min-height: 100dvh;
+      box-sizing: border-box;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 550px;
+      margin: 0 auto;
+      background: #f5f8f5;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-top: 8px solid #1b5e20;
+      box-sizing: border-box;
+    }
+    .selo {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1b5e20;
+      background: #e2ede3;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+    }
+    .topo { text-align: center; }
+    h2 { color: #0f2e14; text-align: center; margin: 4px 0 6px; font-size: clamp(23px, 5.5vw, 34px); line-height: 1.15; font-weight: 800; }
+    p.sub { text-align: center; color: #3c4d41; font-weight: 600; font-size: clamp(14.5px, 3.6vw, 18px); line-height: 1.3; margin: 0 0 22px; border-bottom: 1px solid #d5e0d7; padding-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-top: 15px; margin-bottom: 6px; font-size: 14px; color: #1a291e; }
+    input, select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #c3d0c5;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 15px;
+      background: #ffffff;
+      color: #111913;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    input:focus, select:focus { border-color: #1b5e20; outline: none; box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.18); }
+    .caixa-area { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .opcao-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #c3d0c5;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #162019;
+      cursor: pointer;
+      margin: 0;
+    }
+    .opcao-area input { width: auto; margin: 0; flex-shrink: 0; accent-color: #1b5e20; }
+    .bloco-endereco { display: none; margin-top: 10px; padding: 14px; border-radius: 12px; background: #eaf1eb; border: 1px solid #c7d6ca; }
+    .bloco-endereco label { color: #143619; margin-top: 10px; }
+    .bloco-endereco > label:first-child { margin-top: 0; }
     .linha-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
     .linha-cidade { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; }
-    .lgpd { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; background: rgba(242, 245, 243, 0.94); border: 1px solid rgba(27, 94, 32, 0.45); padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.45; color: #000; font-weight: 600; }
-    .lgpd input { width: auto; margin-top: 3px; flex-shrink: 0; }
-    .lgpd label { margin: 0; font-weight: 600; color: #000; text-shadow: none; text-align: justify; text-justify: inter-word; flex: 1; }
-    button, .btn-acao { display: block; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.32); }
+    .lgpd {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 20px;
+      background: #eaf1eb;
+      border: 1px solid #c3d0c5;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #243328;
+    }
+    .lgpd input { width: auto; margin-top: 3px; flex-shrink: 0; accent-color: #1b5e20; }
+    .lgpd label { margin: 0; font-weight: 500; text-align: left; flex: 1; }
+    button, .btn-acao { display: block; width: 100%; color: #fff; padding: 15px; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; }
     .btn-acao { display: flex; align-items: center; gap: 8px; padding: 16px 14px; white-space: nowrap; overflow: hidden; }
-    .btn-acao .txt-btn { flex: 1; text-align: justify; text-align-last: justify; overflow: hidden; text-overflow: ellipsis; }
-    button { background-color: #1b5e20; margin-top: 25px; }
+    .btn-acao .txt-btn { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+    button { background-color: #1b5e20; margin-top: 22px; }
     button:hover { background-color: #144718; }
     button:disabled { background-color: #8f9891; cursor: not-allowed; }
-    .btn-betha { background-color: #1b5e20; font-size: clamp(16px, 3.6vw, 20px); padding: 17px 14px; }
+    .btn-betha { background-color: #1b5e20; font-size: clamp(15px, 3.6vw, 19px); }
     .btn-betha:hover { background-color: #144718; }
-    .btn-whats { background-color: #128c7e; font-size: clamp(15.5px, 3.5vw, 19px); padding: 16px 14px; }
+    .btn-whats { background-color: #128c7e; font-size: clamp(15px, 3.5vw, 18.5px); }
     .btn-whats:hover { background-color: #0b6b60; }
-    .erro { color: #b71c1c; background: rgba(255,255,255,0.97); border: 1px solid rgba(183, 28, 28, 0.45); padding: 6px 10px; border-radius: 6px; font-size: 13px; margin-top: 8px; display: none; font-weight: bold; }
-    #telaSucesso { display: none; text-align: center; background: rgba(242,245,243,0.96); border-radius: 12px; padding: 22px; }
-    .msg-sucesso { color: #1b5e20; font-size: clamp(15px, 3.8vw, 20px); line-height: 1.35; text-align: justify; text-align-last: center; margin: 0; font-weight: 800; }
+    .erro { color: #9e1717; background: #fdecec; border: 1px solid #e5b4b4; padding: 8px 11px; border-radius: 8px; font-size: 13px; margin-top: 8px; display: none; font-weight: 700; }
+    #telaSucesso { display: none; text-align: center; background: #ffffff; border: 1px solid #cfe0d2; border-radius: 14px; padding: 24px; }
+    .msg-sucesso { color: #1b5e20; font-size: clamp(15.5px, 3.8vw, 20px); line-height: 1.35; margin: 0; font-weight: 800; }
     @media (max-width: 520px) {
-      body { padding: 18px 10px; }
-      .container { padding: 10px 4px 20px; }
-      h2 { font-size: 22px; letter-spacing: -0.3px; }
-      p.sub { font-size: 15px; }
-      .msg-sucesso { font-size: 15px; }
-      .btn-acao { gap: 6px; padding: 15px 10px; }
-      .btn-betha, .btn-whats { font-size: clamp(13px, 3.7vw, 15.5px); letter-spacing: -0.15px; }
+      body { padding: 16px 10px; }
+      .container { padding: 22px 14px; border-radius: 16px; }
       .linha-grid, .linha-cidade { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2>Setor de Tributação<br>Prefeitura de Quilombo/SC</h2>
-    <p class="sub">Declaração Eletrônica de Dados Cadastrais</p>
+    <div class="topo">
+      <div class="selo">Atendimento ao Munícipe</div>
+      <h2>Setor de Tributação<br>Prefeitura de Quilombo/SC</h2>
+      <p class="sub">Declaração Eletrônica de Dados Cadastrais</p>
+    </div>
     <form id="meuForm" onsubmit="enviarDados(event)">
       <label>O atendimento é para:</label>
       <select id="tipo" onchange="mudarTipo()" required>
