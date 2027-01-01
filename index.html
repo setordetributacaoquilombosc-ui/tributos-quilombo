@@ -84,9 +84,39 @@
     button, .btn-acao { display: block; width: 100%; color: white; padding: 15px; border: none; border-radius: 8px; font-family: inherit; font-size: 16px; font-weight: bold; margin-top: 14px; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; }
     .btn-acao { display: flex; align-items: center; gap: 8px; padding: 16px 14px; white-space: nowrap; overflow: hidden; }
     .btn-acao .txt-btn { flex: 1; text-align: justify; text-align-last: justify; overflow: hidden; text-overflow: ellipsis; }
-    button { display: block; width: fit-content; max-width: 100%; padding: 15px 32px; background-color: #ffffff; color: #000000; font-family: inherit; font-weight: 400; border: 1px solid rgba(0, 0, 0, 0.25); margin: 25px auto 0; }
-    button:hover { background-color: #f2f5f3; }
-    button:disabled { background-color: #d8deda; color: #4a524d; cursor: not-allowed; }
+    button {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      padding: 15px 32px;
+      background-color: #fff9c4;
+      color: #000000;
+      font-family: inherit;
+      font-weight: 400;
+      border: 1px solid rgba(12, 30, 44, 0.28);
+      border-bottom-width: 2px;
+      box-shadow: 0 5px 0 #0e2a21, 0 9px 16px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      margin: 25px auto 0;
+      transform: translateY(0);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+    button:hover {
+      background-color: #fff59d;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #0e2a21, 0 12px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    button:active {
+      background-color: #ffee58;
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #0e2a21, 0 3px 6px rgba(0, 0, 0, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+    button:disabled {
+      background-color: #d8deda;
+      color: #4a524d;
+      box-shadow: 0 2px 0 #5b6963;
+      transform: translateY(2px);
+      cursor: not-allowed;
+    }
     .btn-betha { background-color: #1b5e20; font-size: clamp(16px, 3.6vw, 20px); padding: 17px 14px; }
     .btn-betha:hover { background-color: #144718; }
     .btn-whats { background-color: #128c7e; font-size: clamp(15.5px, 3.5vw, 19px); padding: 16px 14px; }
@@ -117,7 +147,7 @@
       <svg class="onda-svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0 L 1200 0 L 1200 10 C 940 162, 680 176, 440 76 C 240 -8, 100 14, 0 56 Z" fill="#ffffff"></path>
         <path d="M0 56 C 100 14, 240 -8, 440 76 C 680 176, 940 162, 1200 10 L 1200 122 C 950 188, 690 198, 430 112 C 235 48, 105 68, 0 108 Z" fill="#5c93be"></path>
-        <path d="M0 108 C 105 68, 235 48, 430 112 C 690 198, 950 188, 1200 122 L 1200 180 L 0 180 Z" fill="#1b4d3e"></path>
+        <path d="M0 108 C 105 68, 235 48, 430 112 C 690 198, 950 188, 1200 122 L 1200 180 L 0 180 Z" fill="#5c93be"></path>
       </svg>
     </div>
     <h2>Setor de Tributação</h2>
