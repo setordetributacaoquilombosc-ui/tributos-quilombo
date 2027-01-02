@@ -82,26 +82,7 @@
     .lgpd { display: flex; align-items: flex-start; gap: 10px; margin-top: 20px; background: #f2f5f3; border: 1px solid rgba(27, 94, 32, 0.35); padding: 12px; border-radius: 8px; font-family: inherit; font-size: 12px; line-height: 1.45; color: #000; font-weight: 400; }
     .lgpd input { width: auto; margin-top: 3px; flex-shrink: 0; }
     .lgpd label { margin: 0; font-family: inherit; font-weight: 400; color: #000; text-align: justify; text-justify: inter-word; flex: 1; }
-    button, .btn-acao { display: block; color: white; border: none; border-radius: 8px; font-family: inherit; cursor: pointer; text-align: center; text-decoration: none; box-sizing: border-box; transition: 0.2s; }
-    .btn-acao {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: fit-content;
-      max-width: 100%;
-      padding: 11px 18px;
-      margin: 12px auto 0;
-      font-weight: 400;
-      line-height: 1.3;
-      white-space: normal;
-    }
-    .btn-acao .txt-btn {
-      text-align: justify;
-      text-align-last: auto;
-      text-justify: inter-word;
-    }
-    button {
+    button, .btn-acao {
       display: block;
       width: fit-content;
       max-width: 100%;
@@ -117,12 +98,17 @@
         0 6px 0 #8a0828,
         0 14px 22px rgba(0, 0, 0, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      margin: 28px auto 0;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      box-sizing: border-box;
       transform: translateY(0);
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
     button:hover,
-    button:focus-visible {
+    button:focus-visible,
+    .btn-acao:hover,
+    .btn-acao:focus-visible {
       background-color: #ed1a4e;
       transform: translateY(-1px);
       box-shadow:
@@ -131,7 +117,8 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.42);
       outline: none;
     }
-    button:active {
+    button:active,
+    .btn-acao:active {
       background-color: #ed1a4e;
       transform: translateY(5px);
       box-shadow:
@@ -147,13 +134,35 @@
       transform: translateY(4px);
       cursor: not-allowed;
     }
-    .btn-betha { background-color: #1b5e20; font-size: clamp(14px, 3.2vw, 16px); }
-    .btn-betha:hover { background-color: #144718; }
-    .btn-whats { background-color: #128c7e; font-size: clamp(14px, 3.2vw, 16px); }
-    .btn-whats:hover { background-color: #0b6b60; }
+    button {
+      margin: 28px auto 0;
+    }
+    .acoes-sucesso {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .btn-acao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-size: clamp(14px, 3.2vw, 15.5px);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .btn-acao .txt-btn {
+      text-align: justify;
+      text-align-last: auto;
+      text-justify: inter-word;
+    }
     .erro { color: #b71c1c; background: #ffffff; border: 1px solid rgba(183, 28, 28, 0.45); padding: 6px 10px; border-radius: 6px; font-family: inherit; font-size: 13px; margin-top: 8px; display: none; font-weight: 400; }
-    #telaSucesso { display: none; text-align: center; background: #f2f5f3; border-radius: 12px; padding: 20px clamp(14px, 3vw, 24px); }
-    .msg-sucesso { color: #000000; font-family: inherit; font-size: clamp(14px, 3.4vw, 17px); line-height: 1.45; text-align: justify; text-justify: inter-word; margin: 0; font-weight: 400; }
+    #telaSucesso { display: none; text-align: center; background: #f2f5f3; border-radius: 12px; padding: 22px clamp(14px, 3vw, 24px) 28px; }
+    .msg-sucesso { color: #000000; font-family: inherit; font-size: clamp(14px, 3.4vw, 17px); line-height: 1.45; text-align: justify; text-align-last: center; text-justify: inter-word; margin: 0; font-weight: 400; }
     @media (max-width: 640px) {
       .container { padding: 0 10px 56px; }
       .topo-onda { max-width: 96vw; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; margin-bottom: 6px; }
@@ -162,8 +171,8 @@
       h2 { margin-top: 16px; font-size: 22px; letter-spacing: -0.3px; }
       p.sub { font-size: 15px; }
       .msg-sucesso { font-size: 14px; }
-      .btn-acao { gap: 6px; padding: 10px 14px; }
-      .btn-betha, .btn-whats { font-size: clamp(13px, 3.5vw, 14.5px); }
+      .acoes-sucesso { flex-direction: column; gap: 12px; }
+      .btn-acao { width: fit-content; max-width: 100%; padding: 12px 18px; font-size: clamp(13px, 3.5vw, 14.5px); white-space: normal; }
       .linha-grid, .linha-cidade { grid-template-columns: 1fr; }
     }
   </style>
@@ -286,9 +295,10 @@
     </form>
     <div id="telaSucesso">
       <h3 class="msg-sucesso">✅ Declaração eletrônica de dados cadastrais preenchida e enviada ao setor responsável!</h3>
-      <div style="height: 14px;"></div>
-      <a id="linkBtnBetha" href="https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==" target="_top" class="btn-acao btn-betha"><span aria-hidden="true">🏛️</span><span class="txt-btn">Guias de IPTU / Receitas Diversas</span></a>
-      <a id="linkBtnWhats" href="https://wa.me/554998402084" target="_blank" rel="noopener noreferrer" class="btn-acao btn-whats"><span aria-hidden="true">💬</span><span class="txt-btn">WhatsApp do Setor de Tributação</span></a>
+      <div class="acoes-sucesso">
+        <a id="linkBtnBetha" href="https://e-gov.betha.com.br/cdweb/resource.faces?params=FaNitdiF6pi0AmZRcWFxoA==" target="_top" class="btn-acao"><span aria-hidden="true">🏛️</span><span class="txt-btn">Guias de IPTU / Receitas Diversas</span></a>
+        <a id="linkBtnWhats" href="https://wa.me/554998402084" target="_blank" rel="noopener noreferrer" class="btn-acao"><span aria-hidden="true">💬</span><span class="txt-btn">WhatsApp do Setor de Tributação</span></a>
+      </div>
     </div>
   </div>
   <script>
